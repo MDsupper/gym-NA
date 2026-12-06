@@ -1,0 +1,2624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="tactile-precision-v10">
+  <title>Matrix Women's Workout Log v2 — Lower / Upper / Full Body</title>
+  <meta name="theme-color" content="#0B6E75">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B6E75'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%23ffffff'%3Ev2%3C/text%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'canvas': '#F5F7F8',
+            'on-canvas': '#0F172A',
+            'surface': '#FFFFFF',
+            'on-surface': '#0F172A',
+            'surface-well': '#EBF0F2',
+            'on-surface-well': '#0F172A',
+            'primary': '#0B6E75',
+            'on-primary': '#FFFFFF',
+            'primary-hover': '#085258',
+            'on-primary-hover': '#FFFFFF',
+            'primary-tint': '#E6F2F3',
+            'on-primary-tint': '#0B6E75',
+            'text-primary': '#0F172A',
+            'text-secondary': '#475569',
+            'alert-spine': '#B45309',
+            'on-alert-spine': '#FFFFFF',
+            'alert-spine-tint': '#FEF3C7',
+            'on-alert-spine-tint': '#B45309',
+            'destructive': '#DC2626',
+            'on-destructive': '#FFFFFF',
+            'outline': '#CBD5E1',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'full': '999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'section': '32px',
+            'page-margin': '16px',
+          },
+          fontFamily: {
+            'kpi': ['"Inter"', 'sans-serif'],
+            'headline': ['"Inter"', 'sans-serif'],
+            'title': ['"Inter"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'kpi-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.03em', fontWeight: '800' }],
+            'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '700' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+            'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+            'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '700' }],
+            'micro-label': ['11px', { lineHeight: '14px', letterSpacing: '0.06em', fontWeight: '700' }],
+          },
+          transitionDuration: {
+            'state-change': '100ms',
+            'surface-enter': '180ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .saved-badge {
+      opacity: 0;
+      transition: opacity 220ms ease-out;
+    }
+    .saved-badge.is-visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-canvas font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-canvas">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl py-gutter-sm lg:py-gutter-md flex items-center justify-between gap-gutter-sm lg:gap-gutter-lg">
+        <!-- Left Side -->
+        <div class="flex items-center gap-gutter-sm lg:gap-gutter-lg min-w-0">
+          <!-- Mobile Workout Switcher Button -->
+          <button id="daySelectorBtn" type="button" onclick="openMobileMenu()" aria-expanded="false"
+            class="lg:hidden inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md py-1 rounded bg-primary-tint text-on-primary-tint border border-primary/40 font-label text-label-lg shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+            <span id="currentDayLabel" class="truncate">Sat · Lower</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+          </button>
+
+          <!-- Desktop Brand -->
+          <div class="hidden lg:flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">precision_manufacturing</span>
+            <span class="font-title text-title-md text-text-primary">Matrix Workout Log v2</span>
+          </div>
+
+          <!-- Desktop 3-Workout Switcher Tabs -->
+          <nav aria-label="Select workout session" class="hidden lg:flex items-center gap-gutter-xs bg-surface-well p-1 rounded border border-outline">
+            <button type="button" id="tab-LOWER" onclick="selectDay('LOWER')"
+              class="desktop-day-tab min-h-[36px] px-gutter-md py-1 rounded bg-primary-tint text-on-primary-tint border border-primary font-label text-body-sm font-bold">
+              Sat · Lower Body
+            </button>
+            <button type="button" id="tab-UPPER" onclick="selectDay('UPPER')"
+              class="desktop-day-tab min-h-[36px] px-gutter-md py-1 rounded text-text-secondary hover:text-text-primary border border-transparent font-label text-body-sm">
+              Sun · Upper Body
+            </button>
+            <button type="button" id="tab-FULL" onclick="selectDay('FULL')"
+              class="desktop-day-tab min-h-[36px] px-gutter-md py-1 rounded text-text-secondary hover:text-text-primary border border-transparent font-label text-body-sm">
+              1× · Full Body
+            </button>
+          </nav>
+
+          <span id="mobileHeaderSetsBadge" class="lg:hidden font-label text-micro-label uppercase text-text-secondary tabular-nums truncate">
+            0 SETS
+          </span>
+        </div>
+
+        <!-- Right Side Actions -->
+        <div class="flex items-center gap-gutter-xs lg:gap-gutter-md shrink-0">
+          <span role="status" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-alert-spine-tint text-on-alert-spine-tint">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+            <span class="font-label text-micro-label uppercase tabular-nums">CLEAN FORM · RPE 7.5–8.0</span>
+          </span>
+
+          <button type="button" id="btn-copy-tsv" onclick="copySheetsTsv(this)"
+            class="inline-flex items-center gap-1.5 min-h-[40px] px-gutter-md py-1.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-body-sm font-bold">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+            <span>TSV</span>
+          </button>
+
+          <button type="button" onclick="exportDayCsv()"
+            class="hidden sm:inline-flex items-center gap-1.5 min-h-[40px] px-gutter-md py-1.5 rounded bg-surface text-primary border border-primary hover:bg-primary-tint font-label text-body-sm font-bold">
+            <span>CSV</span>
+          </button>
+
+          <button type="button" id="btn-reset-day" onclick="resetCurrentDay(this)"
+            class="hidden lg:inline-flex items-center gap-1.5 min-h-[40px] px-gutter-md py-1.5 rounded bg-surface text-destructive border border-outline hover:bg-surface-well font-label text-label-lg">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">restart_alt</span>
+            <span>Reset Session</span>
+          </button>
+
+          <button id="menuBtn" type="button" onclick="openMobileMenu()" aria-label="Open workouts, settings and actions"
+            class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface text-on-surface border border-outline hover:bg-surface-well">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Responsive Grid -->
+    <div class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-md lg:px-gutter-xl py-gutter-lg lg:py-gutter-xl pb-36 lg:pb-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
+
+      <!-- Left Column (8/12 on desktop): Step Nav, Warm-up, Exercise Cards, SOP & Report -->
+      <main class="lg:col-span-8 flex flex-col gap-gutter-lg min-w-0">
+
+        <!-- Session Header -->
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <h1 id="day-heading" class="font-headline text-headline-md text-text-primary">Saturday: Lower Body &amp; Glutes (2× Split)</h1>
+            <p id="day-subheading" class="font-body text-body-sm text-text-secondary mt-0.5">6 exercises · Quads, hamstrings, glutes &amp; core · Target RPE 7.5–8.0</p>
+          </div>
+          <span id="day-badge-meta" class="font-label text-micro-label uppercase text-text-secondary tabular-nums">WEEKEND 2× SPLIT · DAY 1</span>
+        </div>
+
+        <!-- Mobile Compact KPI Strip -->
+        <section aria-label="Session telemetry (mobile)" class="grid grid-cols-2 gap-gutter-md lg:hidden">
+          <div class="bg-surface border border-outline rounded-md p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-micro-label uppercase text-text-secondary">TOTAL VOLUME</span>
+            <span id="mobileVolumeKpi" class="font-kpi text-kpi-lg text-text-primary tabular-nums">0 <span class="text-body-sm font-label text-text-secondary">kg</span></span>
+          </div>
+          <div class="bg-surface border border-outline rounded-md p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-micro-label uppercase text-text-secondary">MODE · TARGET RPE</span>
+            <div class="flex items-baseline justify-between gap-1">
+              <span id="mobileModeKpi" class="font-headline text-headline-md text-primary">Standard</span>
+              <span id="mobileRpeCapKpi" class="font-label text-label-lg text-on-alert-spine-tint tabular-nums">7.5–8.0</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step Progress & Quick-Jump Bar -->
+        <nav id="step-nav-bar" aria-label="Section navigation" class="bg-surface border border-outline rounded-md p-gutter-md flex flex-col gap-2.5 scroll-mt-20">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="step-counter-badge" class="px-2.5 py-0.5 rounded bg-primary-tint text-on-primary-tint font-label text-micro-label uppercase tabular-nums shrink-0">STEP 1 / 8</span>
+              <span id="step-title-label" class="font-title text-body-md font-bold text-text-primary truncate">Warm-Up &amp; Protocol</span>
+            </div>
+            <button type="button" id="btn-toggle-view-mode" onclick="toggleStepViewMode()"
+              class="min-h-[34px] px-2.5 py-1 rounded bg-surface-well border border-outline text-text-secondary hover:text-text-primary font-label text-micro-label uppercase shrink-0">
+              Show All
+            </button>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-surface-well overflow-hidden">
+            <div id="step-progress-fill" class="h-full bg-primary transition-all duration-200" style="width: 12%;"></div>
+          </div>
+          <div id="step-pills-row" class="flex flex-wrap items-center gap-1.5"></div>
+        </nav>
+
+        <!-- Step 0: Pre-Workout & Protocol Guide Card -->
+        <article id="step-warmup-card" class="bg-surface border border-outline rounded-md overflow-hidden">
+          <button id="mcgillToggleBtn" type="button" aria-expanded="true" aria-controls="mcgillBody" onclick="toggleMcgillCard()"
+            class="w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-surface-well/50 transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-alert-spine-tint text-on-alert-spine-tint shrink-0">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">shield</span>
+                <span class="font-label text-micro-label uppercase">WARM-UP</span>
+              </span>
+              <span class="font-title text-title-md text-text-primary truncate">Warm-Up Checklist &amp; Protocol Rules</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <span id="mcgillProgressText" class="font-label text-micro-label uppercase text-text-secondary tabular-nums">0/2</span>
+              <span id="mcgillChevron" class="material-symbols-outlined text-text-secondary">expand_less</span>
+            </div>
+          </button>
+
+          <div id="mcgillBody" class="flex border-t border-outline p-gutter-lg bg-canvas/50 flex-col gap-gutter-md">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm" id="prep-checklist">
+              <label class="flex items-start gap-3 p-gutter-md rounded bg-surface border border-outline min-h-[44px] cursor-pointer">
+                <input type="checkbox" id="prep-cardio" onchange="togglePrepItem('cardio', this.checked)"
+                  class="mt-0.5 w-5 h-5 rounded text-primary border-outline focus:ring-primary shrink-0">
+                <div>
+                  <span class="block font-label text-label-lg text-text-primary">1. General Warm-Up (5–10 min)</span>
+                  <span class="block font-body text-body-sm text-text-secondary">Light treadmill walk or bike to lubricate joints and raise body temperature.</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-gutter-md rounded bg-surface border border-outline min-h-[44px] cursor-pointer">
+                <input type="checkbox" id="prep-mcgill" onchange="togglePrepItem('mcgill', this.checked)"
+                  class="mt-0.5 w-5 h-5 rounded text-primary border-outline focus:ring-primary shrink-0">
+                <div>
+                  <span id="prep-mcgill-title" class="block font-label text-label-lg text-text-primary">2. Hip &amp; Core Activation</span>
+                  <span id="prep-mcgill-desc" class="block font-body text-body-sm text-text-secondary">Glute bridges + 360° core brace before loading the first compound exercise.</span>
+                </div>
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <span class="font-body text-body-sm text-text-secondary">Hypertrophy target: <strong class="text-on-alert-spine-tint tabular-nums">RPE 7.5–8.0 (strict form)</strong></span>
+              <button type="button" id="btn-toggle-spinal" aria-expanded="false" onclick="toggleSpinalDrawer()"
+                class="min-h-[36px] px-3 py-1 rounded bg-surface border border-outline text-primary font-label text-body-sm font-bold hover:bg-primary-tint">
+                Show Split Rules
+              </button>
+            </div>
+
+            <div id="spinal-drawer" hidden class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm pt-2 border-t border-outline">
+              <div class="p-gutter-md rounded bg-surface border border-outline">
+                <h4 class="font-title text-body-md font-bold text-on-primary-tint mb-1">2× Weekend Split (Sat + Sun)</h4>
+                <p class="font-body text-body-sm text-text-secondary">Saturday trains Lower Body &amp; Glutes; Sunday trains Upper Body &amp; Arms (2 sets on Biceps/Triceps) with 100% muscle recovery overlap.</p>
+              </div>
+              <div class="p-gutter-md rounded bg-surface border border-outline">
+                <h4 class="font-title text-body-md font-bold text-on-primary-tint mb-1">1× Full Body Fallback</h4>
+                <p class="font-body text-body-sm text-text-secondary">When only 1 session fits the weekend, use the 1× Full Body tab: full-body compounds plus 1 all-out working set each for Biceps and Triceps.</p>
+              </div>
+              <div class="p-gutter-md rounded bg-surface border border-outline">
+                <h4 class="font-title text-body-md font-bold text-on-primary-tint mb-1">Shared Matrix Setup</h4>
+                <p class="font-body text-body-sm text-text-secondary">Machine seat, pad, and stop settings are shared across matching machines in all 3 workouts, while your weights and PRs track separately per session.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="warmup-step-footer" class="px-gutter-lg py-gutter-md bg-surface border-t border-outline flex items-center justify-between gap-2">
+            <span class="font-body text-body-sm text-text-secondary">Ready to start lifting?</span>
+            <button type="button" id="btn-warmup-next" onclick="goToStep(1)"
+              class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">
+              <span id="warmup-next-label">Next: #1 Matrix Seated Leg Press</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Steps 1..N: Exercise Cards List -->
+        <section id="exercise-list" aria-label="Exercise list" class="flex flex-col gap-gutter-lg"></section>
+
+        <!-- Final Step: SOP Protocol & Session Report -->
+        <section id="step-report-card" class="bg-surface border border-outline rounded-md p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-headline text-headline-md text-text-primary">Session Summary &amp; Warm-Up SOP</h2>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="saveCurrentToRecords(this)"
+                class="min-h-[40px] px-3 py-1.5 rounded bg-primary-tint border border-primary/40 text-on-primary-tint font-label text-body-sm font-bold hover:bg-primary hover:text-on-primary">
+                Save PRs
+              </button>
+              <button type="button" onclick="copyDaySummary()"
+                class="min-h-[40px] px-3 py-1.5 rounded bg-surface border border-primary text-primary font-label text-body-sm font-bold hover:bg-primary-tint">
+                Copy Report
+              </button>
+              <span id="copy-feedback" aria-live="polite" class="saved-badge is-visible font-label text-body-sm font-bold text-primary"></span>
+            </div>
+          </div>
+
+          <pre id="day-report-preview" class="bg-surface-well border border-outline rounded p-gutter-md font-mono text-body-sm text-text-primary whitespace-pre-wrap tabular-nums m-0"></pre>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-body-sm">
+              <thead>
+                <tr class="bg-surface-well border-b border-outline text-text-secondary font-label text-micro-label uppercase">
+                  <th class="py-2 px-3">Set</th>
+                  <th class="py-2 px-3">% Working Weight</th>
+                  <th class="py-2 px-3">Reps</th>
+                  <th class="py-2 px-3">Rest</th>
+                  <th class="py-2 px-3">Purpose &amp; Volume</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline/60">
+                <tr><td class="py-2 px-3 font-bold">Warm-up 1 (W1)</td><td class="py-2 px-3 tabular-nums">~50 %</td><td class="py-2 px-3">10 reps (Acclimatization: 6 reps)</td><td class="py-2 px-3 tabular-nums">45 s</td><td class="py-2 px-3">Joint &amp; muscle blood flow — NOT counted</td></tr>
+                <tr><td class="py-2 px-3 font-bold">Warm-up 2 (W2)</td><td class="py-2 px-3 tabular-nums">~75 %</td><td class="py-2 px-3">5 reps</td><td class="py-2 px-3 tabular-nums">60 s</td><td class="py-2 px-3">Potentiation &amp; groove control — NOT counted</td></tr>
+                <tr><td class="py-2 px-3 font-bold">Warm-up 3 (W3)</td><td class="py-2 px-3 tabular-nums">~90 %</td><td class="py-2 px-3">2 reps</td><td class="py-2 px-3 tabular-nums">60–90 s</td><td class="py-2 px-3">Neural activation without fatigue — NOT counted</td></tr>
+                <tr><td class="py-2 px-3 font-bold">Working (S1–S3)</td><td class="py-2 px-3 tabular-nums">100 %</td><td class="py-2 px-3">10–12 reps (Delts/Ext 12–15, Arms 1–2 sets)</td><td class="py-2 px-3 tabular-nums">60–120 s</td><td class="py-2 px-3 font-bold">Counted 100% toward total tonnage</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="report-step-footer" class="pt-3 border-t border-outline flex items-center justify-between gap-2">
+            <button type="button" onclick="goToStep(WORKOUT_PLAN[appState.activeDay].exercises.length)"
+              class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded bg-surface border border-outline text-text-primary hover:bg-surface-well font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              <span>Back</span>
+            </button>
+            <button type="button" onclick="goToStep(0)"
+              class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded bg-primary-tint text-on-primary-tint border border-primary/40 hover:bg-primary hover:text-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">first_page</span>
+              <span>Back to Warm-Up</span>
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Right Column (4/12 on desktop): Sticky Control Panel -->
+      <aside aria-label="Control panel and telemetry" class="hidden lg:flex lg:col-span-4 sticky top-20 flex-col gap-gutter-md min-w-0 lg:max-h-[calc(100vh-5.5rem)] lg:overflow-y-auto lg:pr-1">
+
+        <!-- Rest Timer Card -->
+        <section id="timer-panel" data-state="idle" class="bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md transition-colors">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-micro-label uppercase text-text-secondary">REST TIMER</span>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="startRestTimer(45, 'W1 / Core')" class="px-2 py-1 rounded bg-surface-well text-text-secondary hover:text-text-primary font-label text-micro-label tabular-nums">45s</button>
+              <button type="button" onclick="startRestTimer(60, 'Isolation / W2')" class="px-2 py-1 rounded bg-surface-well text-text-secondary hover:text-text-primary font-label text-micro-label tabular-nums">60s</button>
+              <button type="button" onclick="startRestTimer(90, 'Compound Set')" class="px-2 py-1 rounded bg-primary-tint text-on-primary-tint font-label text-micro-label font-bold tabular-nums">90s</button>
+              <button type="button" onclick="startRestTimer(120, 'Heavy Leg Press')" class="px-2 py-1 rounded bg-surface-well text-text-secondary hover:text-text-primary font-label text-micro-label tabular-nums">120s</button>
+            </div>
+          </div>
+
+          <div id="timer-readout-box" class="bg-surface-well border border-outline rounded p-gutter-md flex items-center justify-between transition-colors">
+            <span id="timer-display" class="font-kpi text-kpi-lg text-text-primary tabular-nums">01:30</span>
+            <button type="button" onclick="resetTimer()" aria-label="Reset timer"
+              class="w-10 h-10 inline-flex items-center justify-center rounded bg-surface border border-outline text-text-secondary hover:text-text-primary">
+              <span class="material-symbols-outlined text-[18px]">refresh</span>
+            </button>
+          </div>
+
+          <div class="w-full h-2 rounded-full bg-surface-well overflow-hidden">
+            <div id="timer-progress-fill" class="h-full w-0 bg-primary transition-all duration-150"></div>
+          </div>
+
+          <p id="timer-context" class="font-body text-body-sm text-text-secondary m-0">Ready · Select rest or tap a set timer</p>
+
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <button id="btn-timer-toggle" type="button" onclick="toggleTimerPause()"
+              class="col-span-2 inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">
+              <span id="dTimerIcon" class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+              <span id="dTimerLabel">Start Rest</span>
+            </button>
+
+            <button type="button" onclick="addTimerSeconds(15)"
+              class="col-span-1 inline-flex items-center justify-center min-h-[42px] px-3 py-2 rounded bg-surface text-on-surface border border-outline hover:bg-surface-well font-label text-label-lg tabular-nums">
+              +15s
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline/60">
+            <button type="button" onclick="addTimerSeconds(-15)"
+              class="min-h-[36px] px-2.5 rounded bg-surface-well border border-outline font-label text-body-sm font-bold tabular-nums">−15s</button>
+
+            <button id="btn-timer-sound" type="button" aria-pressed="true" onclick="toggleTimerSound()"
+              class="min-h-[36px] px-2.5 rounded bg-primary-tint text-on-primary-tint border border-primary font-label text-body-sm font-bold">Sound: On</button>
+
+            <button id="btn-wake-lock" type="button" aria-pressed="false" onclick="toggleAlwaysOnDisplay()"
+              class="min-h-[36px] px-2.5 rounded bg-surface-well text-text-secondary border border-outline font-label text-body-sm">Display: Auto</button>
+          </div>
+
+          <label class="flex items-center justify-between gap-2 bg-surface-well px-3 py-2 rounded border border-outline/70 text-body-sm font-label font-bold text-text-secondary">
+            <span>Volume</span>
+            <input id="timer-volume-slider" type="range" min="0" max="100" step="5" value="85"
+              oninput="updateTimerVolume(this.value, false)" onchange="updateTimerVolume(this.value, true)"
+              class="w-24 accent-primary cursor-pointer">
+            <span id="timer-volume-val" class="text-text-primary tabular-nums">85 %</span>
+          </label>
+        </section>
+
+        <!-- Session KPI Telemetry -->
+        <section class="bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <span class="font-label text-micro-label uppercase text-text-secondary">SESSION TELEMETRY</span>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div id="kpi-card-volume" data-status="info" class="bg-canvas border border-outline rounded p-gutter-sm flex flex-col gap-0.5">
+              <span class="font-label text-micro-label uppercase text-text-secondary">VOLUME (S1–S3)</span>
+              <span id="kpi-total-volume" class="font-kpi text-kpi-lg text-text-primary tabular-nums">0 kg</span>
+              <span id="kpi-volume-note" class="font-body text-body-sm text-text-secondary">Working sets only</span>
+            </div>
+
+            <div id="kpi-card-progress" data-status="info" class="bg-canvas border border-outline rounded p-gutter-sm flex flex-col gap-0.5">
+              <span class="font-label text-micro-label uppercase text-text-secondary">EXERCISES</span>
+              <span id="kpi-completed-exercises" class="font-kpi text-kpi-lg text-text-primary tabular-nums">0 / 6</span>
+              <span id="kpi-sets-count" class="font-body text-body-sm text-text-secondary tabular-nums">0 sets logged</span>
+            </div>
+
+            <div id="kpi-card-max" data-status="info" class="bg-canvas border border-outline rounded p-gutter-sm flex flex-col gap-0.5">
+              <span class="font-label text-micro-label uppercase text-text-secondary">TOP WEIGHT</span>
+              <span id="kpi-max-weight" class="font-kpi text-kpi-lg text-text-primary tabular-nums">— kg</span>
+              <span id="kpi-max-exercise" class="font-body text-body-sm text-text-secondary truncate">No sets yet</span>
+            </div>
+
+            <div id="kpi-card-safety" data-status="ok" class="bg-canvas border border-outline rounded p-gutter-sm flex flex-col gap-0.5">
+              <span class="font-label text-micro-label uppercase text-text-secondary">TARGET RPE</span>
+              <span id="kpi-rpe-target" class="font-kpi text-kpi-lg text-text-primary tabular-nums">7.5–8.0</span>
+              <span id="kpi-safety-status" class="font-body text-body-sm text-primary font-bold">RIR 2 · Form OK</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Intensity Mode, Rounding & JSON Backup -->
+        <section class="bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-micro-label uppercase text-text-secondary">INTENSITY MODE</span>
+            <span class="font-label text-micro-label uppercase text-on-alert-spine-tint tabular-nums">RPE 7.5–8.0</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1 bg-surface-well p-1 rounded border border-outline">
+            <button type="button" id="mode-standard" aria-pressed="true" onclick="setIntensityMode('standard')"
+              class="min-h-[38px] rounded bg-primary-tint text-on-primary-tint border border-primary font-label text-body-sm font-bold">
+              Standard (7.5–8)
+            </button>
+            <button type="button" id="mode-reentry" aria-pressed="false" onclick="setIntensityMode('reentry')"
+              class="min-h-[38px] rounded text-text-secondary font-label text-body-sm">
+              Deload (−10 %)
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-1.5 pt-2 border-t border-outline/60">
+            <span class="font-label text-micro-label uppercase text-text-secondary">WARM-UP ROUNDING (W1–W3)</span>
+            <div class="grid grid-cols-2 gap-1 bg-surface-well p-1 rounded border border-outline">
+              <button type="button" id="round-exact" aria-pressed="true" onclick="setRoundingMode('exact')"
+                class="min-h-[36px] rounded bg-primary-tint text-on-primary-tint border border-primary font-label text-body-sm font-bold">
+                Exact (0.1 kg)
+              </button>
+              <button type="button" id="round-plates" aria-pressed="false" onclick="setRoundingMode('plates')"
+                class="min-h-[36px] rounded text-text-secondary font-label text-body-sm">
+                Plates (2.5 kg)
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5 pt-2 border-t border-outline/60">
+            <span class="font-label text-micro-label uppercase text-text-secondary">DATA &amp; PR BACKUP</span>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="exportBackupJson()"
+                class="min-h-[36px] px-2.5 rounded bg-surface-well border border-outline hover:bg-primary-tint font-label text-body-sm font-bold text-text-primary">
+                Export JSON
+              </button>
+              <button type="button" onclick="triggerImportJson()"
+                class="min-h-[36px] px-2.5 rounded bg-surface-well border border-outline hover:bg-primary-tint font-label text-body-sm font-bold text-text-primary">
+                Import JSON
+              </button>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Mobile Sticky Bottom Rest Timer Dock -->
+    <aside id="floating-timer" data-state="idle" aria-label="Rest timer"
+      class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline shadow-lg transition-colors">
+      <div class="w-full h-1.5 bg-surface-well">
+        <div id="floating-timer-progress-fill" class="h-full w-0 bg-primary transition-all duration-150"></div>
+      </div>
+      <div class="max-w-md mx-auto px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span id="floating-timer-badge" class="font-label text-micro-label uppercase text-text-secondary">REST</span>
+            <span id="floating-timer-context" class="font-body text-[11.5px] text-text-secondary truncate">Ready</span>
+          </div>
+          <span id="floating-timer-time" class="font-kpi text-kpi-lg text-text-primary tabular-nums">01:30</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="floating-timer-minus" onclick="addTimerSeconds(-15)" aria-label="Subtract 15 seconds"
+            class="min-h-[44px] px-2.5 rounded bg-surface-well text-on-surface-well border border-outline font-label text-body-sm font-bold tabular-nums">
+            −15s
+          </button>
+          <button type="button" id="floating-timer-plus" onclick="addTimerSeconds(15)" aria-label="Add 15 seconds"
+            class="min-h-[44px] px-2.5 rounded bg-surface-well text-on-surface-well border border-outline font-label text-body-sm font-bold tabular-nums">
+            +15s
+          </button>
+          <button id="floating-timer-toggle" type="button" onclick="toggleTimerPause()"
+            class="inline-flex items-center justify-center gap-1 min-h-[44px] px-3.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">
+            <span id="timerIcon" class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+            <span id="timerBtnLabel">Start</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Workouts, Settings & Actions Drawer -->
+    <div id="menuOverlay" class="hidden fixed inset-0 z-40 bg-on-canvas/30 flex items-end justify-center lg:hidden">
+      <div class="w-full max-w-md bg-surface border-t border-outline rounded-t-md p-gutter-lg flex flex-col gap-gutter-md max-h-[88vh] overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-text-primary">Workouts, Settings &amp; Actions</h2>
+          <button type="button" onclick="closeMobileMenu()" aria-label="Close menu"
+            class="w-10 h-10 inline-flex items-center justify-center rounded border border-outline bg-surface text-on-surface">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-micro-label uppercase text-text-secondary">SELECT WORKOUT (3 OPTIONS)</span>
+          <div class="grid grid-cols-3 gap-1.5 bg-surface-well p-1 rounded border border-outline">
+            <button type="button" id="mobile-tab-LOWER" onclick="selectDay('LOWER'); closeMobileMenu();"
+              class="min-h-[40px] rounded bg-primary-tint text-on-primary-tint border border-primary font-label text-body-sm font-bold">Sat · Lower</button>
+            <button type="button" id="mobile-tab-UPPER" onclick="selectDay('UPPER'); closeMobileMenu();"
+              class="min-h-[40px] rounded text-text-secondary border border-transparent font-label text-body-sm">Sun · Upper</button>
+            <button type="button" id="mobile-tab-FULL" onclick="selectDay('FULL'); closeMobileMenu();"
+              class="min-h-[40px] rounded text-text-secondary border border-transparent font-label text-body-sm">1× · Full</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-micro-label uppercase text-text-secondary">INTENSITY &amp; WARM-UP ROUNDING</span>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" id="mobile-mode-standard" onclick="setIntensityMode('standard')"
+              class="min-h-[40px] rounded border border-primary bg-primary-tint text-on-primary-tint font-label text-body-sm font-bold">Standard (7.5–8)</button>
+            <button type="button" id="mobile-mode-reentry" onclick="setIntensityMode('reentry')"
+              class="min-h-[40px] rounded border border-outline bg-surface-well text-text-secondary font-label text-body-sm">Deload (−10 %)</button>
+            <button type="button" id="mobile-round-exact" onclick="setRoundingMode('exact')"
+              class="min-h-[40px] rounded border border-primary bg-primary-tint text-on-primary-tint font-label text-body-sm font-bold">W1–W3: 0.1 kg</button>
+            <button type="button" id="mobile-round-plates" onclick="setRoundingMode('plates')"
+              class="min-h-[40px] rounded border border-outline bg-surface-well text-text-secondary font-label text-body-sm">W1–W3: 2.5 kg</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-micro-label uppercase text-text-secondary">TIMER PRESETS, SOUND &amp; DISPLAY</span>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" onclick="startRestTimer(45, 'W1 / Core'); closeMobileMenu();" class="min-h-[38px] rounded border border-outline bg-surface-well font-label text-body-sm font-bold tabular-nums">45s</button>
+            <button type="button" onclick="startRestTimer(60, 'Isolation / W2'); closeMobileMenu();" class="min-h-[38px] rounded border border-outline bg-surface-well font-label text-body-sm font-bold tabular-nums">60s</button>
+            <button type="button" onclick="startRestTimer(90, 'Compound Set'); closeMobileMenu();" class="min-h-[38px] rounded border border-outline bg-surface-well font-label text-body-sm font-bold tabular-nums">90s</button>
+            <button type="button" onclick="startRestTimer(120, 'Heavy Leg Press'); closeMobileMenu();" class="min-h-[38px] rounded border border-outline bg-surface-well font-label text-body-sm font-bold tabular-nums">120s</button>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 mt-1">
+            <button type="button" id="mobile-btn-timer-sound" onclick="toggleTimerSound()"
+              class="min-h-[40px] rounded border border-primary bg-primary-tint text-on-primary-tint font-label text-body-sm font-bold">Sound: On</button>
+            <button type="button" id="mobile-btn-wake-lock" onclick="toggleAlwaysOnDisplay()"
+              class="min-h-[40px] rounded border border-outline bg-surface-well text-text-secondary font-label text-body-sm">Display: Auto</button>
+          </div>
+          <label class="mt-1 flex items-center justify-between gap-2 bg-surface-well px-3 py-2 rounded border border-outline/70 text-body-sm font-label font-bold text-text-secondary">
+            <span>Volume</span>
+            <input id="mobile-timer-volume-slider" type="range" min="0" max="100" step="5" value="85"
+              oninput="updateTimerVolume(this.value, false)" onchange="updateTimerVolume(this.value, true)"
+              class="w-32 accent-primary cursor-pointer">
+            <span id="mobile-timer-volume-val" class="text-text-primary tabular-nums">85 %</span>
+          </label>
+        </div>
+
+        <div class="flex flex-col gap-1.5 pt-2 border-t border-outline">
+          <span class="font-label text-micro-label uppercase text-text-secondary">BACKUP &amp; EXPORT</span>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" onclick="exportDayCsv(); closeMobileMenu();"
+              class="min-h-[40px] px-2 rounded border border-primary text-primary font-label text-body-sm font-bold">
+              CSV
+            </button>
+            <button type="button" onclick="exportBackupJson(); closeMobileMenu();"
+              class="min-h-[40px] px-2 rounded border border-outline bg-surface-well text-text-primary font-label text-body-sm font-bold">
+              Backup JSON
+            </button>
+            <button type="button" onclick="triggerImportJson(); closeMobileMenu();"
+              class="min-h-[40px] px-2 rounded border border-outline bg-surface-well text-text-primary font-label text-body-sm font-bold">
+              Restore JSON
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-outline flex items-center justify-between gap-2">
+          <button type="button" onclick="saveCurrentToRecords(this)"
+            class="min-h-[42px] px-3.5 rounded bg-primary-tint border border-primary/40 text-on-primary-tint font-label text-body-sm font-bold">
+            Save PRs
+          </button>
+          <button type="button" onclick="resetCurrentDay(this)"
+            class="min-h-[42px] px-4 rounded bg-destructive text-on-destructive font-label text-body-sm font-bold">
+            Reset Session
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <input type="file" id="importJsonInput" accept="application/json,.json" class="hidden" onchange="handleImportJsonFile(event)">
+  </div>
+
+  <script>
+    const WORKOUT_PLAN = {
+      LOWER: {
+        id: `LOWER`,
+        shortLabel: `Sat · Lower`,
+        metaBadge: `WEEKEND 2× SPLIT · DAY 1`,
+        heading: `Saturday: Lower Body & Glutes (2× Split)`,
+        subheading: `6 exercises · Quads, hamstrings, glutes & core · Target RPE 7.5–8.0`,
+        prepTitle: `2. Hip & Glute Activation`,
+        prepDesc: `Glute bridges + 360° core brace before loading Matrix Seated Leg Press.`,
+        exercises: [
+          {
+            id: `L1`,
+            machineKey: `leg_press`,
+            num: `1`,
+            name: `Matrix Seated Leg Press`,
+            warmupType: `full`,
+            warmupLabel: `W1–W3 Ramping`,
+            target: `3 × 10–12`,
+            targetSets: 3,
+            restSec: 120,
+            restLabel: `90–120 s`,
+            defaultEst: 60,
+            reentryEst: 55,
+            isBodyweight: false,
+            settingsFields: [
+              { key: `seat`, label: `Seat`, placeholder: `e.g. 4` },
+              { key: `stop`, label: `Range Stop`, placeholder: `e.g. 3` }
+            ],
+            note: `RPE 7.5–8 — Glutes firmly planted against the seat, feet centered at shoulder width, 90° knee angle.`
+          },
+          {
+            id: `L2`,
+            machineKey: `glute_trainer`,
+            num: `2`,
+            name: `Glute Trainer / Hip Thrust Machine`,
+            warmupType: `accl1`,
+            warmupLabel: `1× Acclimatization`,
+            target: `3 × 10–12`,
+            targetSets: 3,
+            restSec: 90,
+            restLabel: `90 s`,
+            defaultEst: 40,
+            reentryEst: 35,
+            isBodyweight: false,
+            settingsFields: [
+              { key: `pad`, label: `Pelvic Pad`, placeholder: `e.g. 3` },
+              { key: `feet`, label: `Foot Position`, defaultVal: `90°` }
+            ],
+            note: `RPE 8 — Drive through the heels, 2 s isometric squeeze at the top, keep lower back neutral.`
+          },
+          {
+            id: `L3`,
+            machineKey: `seated_leg_curl`,
+            num: `3`,
+            name: `Matrix Seated Leg Curl`,
+            warmupType: `accl1`,
+            warmupLabel: `1× Acclimatization`,
+            target: `3 × 10–12`,
+            targetSets: 3,
+            restSec: 90,
+            restLabel: `90 s`,
+            defaultEst: 30,
+            reentryEst: 25,
+            isBodyweight: false,
+            settingsFields: [
+              { key: `seat`, label: `Seat`, placeholder: `e.g. 4` },
+              { key: `pad`, label: `Shin Pad`, placeholder: `e.g. 4` },
+              { key: `pivot`, label: `Pivot`, defaultVal: `Knee axis` }
+            ],
+            note: `RPE 7.5–8 — Strict knee flexion, keep pelvis anchored without arching the lower back.`
+          },
+          {
+            id: `L4`,
+            machineKey: `leg_extension`,
+            num: `4`,
+            name: `Leg Extension Machine`,
+            warmupType: `direct`,
+            warmupLabel: `Direct S1–S3`,
+            target: `2–3 × 12–15`,
+            targetSets: 3,
+            restSec: 60,
+            restLabel: `60 s`,
+            defaultEst: 30,
+            reentryEst: 25,
+            isBodyweight: false,
+            settingsFields: [
+              { key: `seat`, label: `Seat`, placeholder: `e.g. 4` },
+              { key: `roller`, label: `Shin Roller`, placeholder: `e.g. 4` }
+            ],
+            note: `RPE 8 — Controlled 2 s lowering phase with a 1 s peak quad contraction at full extension.`
+          },
+          {
+            id: `L5a`,
+            machineKey: `mcgill_mat`,
+            num: `5A`,
+            name: `McGill Core: Bird-Dog`,
+            warmupType: `core`,
+            warmupLabel: `Core Isometrics`,
+            target: `2 × 4–3–2 holds`,
+            targetSets: 2,
+            restSec: 45,
+            restLabel: `45 s`,
+            defaultEst: 0,
+            reentryEst: 0,
+            isBodyweight: true,
+            settingsFields: [
+              { key: `setup`, label: `Station`, defaultVal: `Mat / bodyweight` }
+            ],
+            note: `Spinal reset, braced core with zero pelvic rotation (6–8 s holds per rep).`
+          },
+          {
+            id: `L5b`,
+            machineKey: `mcgill_mat`,
+            num: `5B`,
+            name: `McGill Core: Side Plank`,
+            warmupType: `core`,
+            warmupLabel: `Core Isometrics`,
+            target: `2 × 4–3–2 holds`,
+            targetSets: 2,
+            restSec: 45,
+            restLabel: `45 s`,
+            defaultEst: 0,
+            reentryEst: 0,
+            isBodyweight: true,
+            settingsFields: [
+              { key: `setup`, label: `Station`, defaultVal: `Mat / bodyweight` }
+            ],
+            note: `Isometric stabilization of quadratus lumborum and obliques, neutral spine.`
+          }
+        ]
+      },
+      UPPER: {
+        id: `UPPER`,
+        shortLabel: `Sun · Upper`,
+        metaBadge: `WEEKEND 2× SPLIT · DAY 2`,
+        heading: `Sunday: Upper Body & Arms (2× Split)`,
+        subheading: `6 exercises · Back, chest, shoulders & arms (2 sets) · Target RPE 7.5–8.0`,
+        prepTitle: `2. Scapular & Shoulder Prep`,
+        prepDesc: `Band pull-aparts + thoracic extension before loading Matrix Lat Pulldown.`,
+        exercises: [
+          {
+            id: `U1`,
+            machineKey: `lat_pulldown`,
+            num: `1`,
+            name: `Matrix Lat Pulldown (Neutral Grip)`,
+            warmupType: `full`,
+            warmupLabel: `W1–W3 Ramping`,
+            target: `3 × 10–12`,
+            targetSets: 3,
+            restSec: 90,
+            restLabel: `90 s`,
+            defaultEst: 35,
+            reentryEst: 30,
+            isBodyweight: false,
+            settingsFields: [
+              { key: `thigh`, label: `Thigh Pad`, placeholder: `e.g. 4` },
+              { key: `grip`, label: `Grip`, defaultVal: `Neutral` }
+            ],
+            note: `RPE 7.5–8 — Chest lifted, drive elbows down toward waist without leaning back.`
+          },
+          {
+            id: `U2`,
+            machineKey: `chest_press`,
+            num: `2`,
+            name: `Matrix Converging Chest Press`,
+            warmupType: `accl1`,
+            warmupLabel: `1× Acclimatization`,
+            target: `3 × 10–12`,
+            targetSets: 3,
+            restSec: 90,
+            restLabel: `90 s`,
+            defaultEst: 25,
+            reentryEst: 22.5,
+            isBodyweight: false,
+            settingsFields: [
+              { key: `seat`, label: `Seat`, placeholder: `handles at mid-chest` }
+            ],
+            note: `RPE 7.5 — Upper back firmly supported against the pad, smooth converging press path.`
+          },
+          {
+            id: `U3`,
+            machineKey: `machine_row`,
+            num: `3`,
+            name: `Chest-Supported Machine Row`,
+            warmupType: `accl1`,
+            warmupLabel: `1× Acclimatization`,
+            target: `3 × 10–12`,
+            targetSets: 3,
+            restSec: 90,
+            restLabel: `90 s`,
+            defaultEst: 30,
+            reentryEst: 25,
+            isBodyweight: false,
+            settingsFields: [
+              { key: `chest`, label: `Chest Pad`, placeholder: `e.g. 4` },
+              { key: `seat`, label: `Seat`, placeholder: `e.g. 4` }
+            ],
+            note: `RPE 8 — Row toward waist, squeeze shoulder blades and mid-back together.`
+          },
+          {
+            id: `U4`,
+            machineKey: `lateral_raise`,
+            num: `4`,
+            name: `Shoulder Lateral Raise (Machine / Cable)`,
+            warmupType: `direct`,
+            warmupLabel: `Direct S1–S3`,
+            target: `3 × 12–15`,
+            targetSets: 3,
+            restSec: 60,
+            restLabel: `60 s`,
+            defaultEst: 10,
+            reentryEst: 7.5,
+            isBodyweight: false,
+            settingsFields: [
+              { key: `seat`, label: `Seat`, placeholder: `e.g. 4` },
+              { key: `pulley`, label: `Pulley Height`, placeholder: `e.g. 2` }
+            ],
+            note: `RPE 8 — Pure side-delt isolation, controlled 2 s lowering phase, do not swing torso.`
+          },
+          {
+            id: `U5`,
+            machineKey: `biceps_curl`,
+            num: `5`,
+            name: `Cable Biceps Curl (Low Pulley)`,
+            warmupType: `direct`,
+            warmupLabel: `Direct S1–S2`,
+            target: `2 × 10–12`,
+            targetSets: 2,
+            restSec: 60,
+            restLabel: `60 s`,
+            defaultEst: 15,
+            reentryEst: 12.5,
+            isBodyweight: false,
+            settingsFields: [
+              { key: `pulley`, label: `Pulley / Attachment`, defaultVal: `Low pulley / EZ-curl bar` }
+            ],
+            note: `RPE 8 — Elbows pinned at sides, smooth controlled flexion without body English.`
+          },
+          {
+            id: `U6`,
+            machineKey: `triceps_pushdown`,
+            num: `6`,
+            name: `Cable Triceps Rope Pushdown`,
+            warmupType: `direct`,
+            warmupLabel: `Direct S1–S2`,
+            target: `2 × 10–12`,
+            targetSets: 2,
+            restSec: 60,
+            restLabel: `60 s`,
+            defaultEst: 15,
+            reentryEst: 12.5,
+            isBodyweight: false,
+            settingsFields: [
+              { key: `pulley`, label: `Pulley / Attachment`, defaultVal: `High pulley / rope` }
+            ],
+            note: `RPE 8 — Spread the rope at the bottom, elbows locked at sides.`
+          }
+        ]
+      },
+      FULL: {
+        id: `FULL`,
+        shortLabel: `1× · Full`,
+        metaBadge: `1× WEEKLY FALLBACK · COMPLETE BODY`,
+        heading: `Full Body: Complete Body in 1 Session`,
+        subheading: `9 exercises · Full body + 1 all-out set on arms · Target RPE 7.5–8.0`,
+        prepTitle: `2. Hip & Core Activation`,
+        prepDesc: `Glute bridges + 360° core brace before loading Matrix Seated Leg Press.`,
+        exercises: [
+          {
+            id: `F1`,
+            machineKey: `leg_press`,
+            num: `1`,
+            name: `Matrix Seated Leg Press`,
+            warmupType: `full`,
+            warmupLabel: `W1–W3 Ramping`,
+            target: `3 × 10–12`,
+            targetSets: 3,
+            restSec: 120,
+            restLabel: `90–120 s`,
+            defaultEst: 60,
+            reentryEst: 55,
+            isBodyweight: false,
+            settingsFields: [
+              { key: `seat`, label: `Seat`, placeholder: `e.g. 4` },
+              { key: `stop`, label: `Range Stop`, placeholder: `e.g. 3` }
+            ],
+            note: `RPE 7.5–8 — Glutes firmly planted, feet centered on platform at shoulder width.`
+          },
+          {
+            id: `F2`,
+            machineKey: `glute_trainer`,
+            num: `2`,
+            name: `Glute Trainer / Hip Thrust Machine`,
+            warmupType: `accl1`,
+            warmupLabel: `1× Acclimatization`,
+            target: `3 × 10–12`,
+            targetSets: 3,
+            restSec: 90,
+            restLabel: `90 s`,
+            defaultEst: 40,
+            reentryEst: 35,
+            isBodyweight: false,
+            settingsFields: [
+              { key: `pad`, label: `Pelvic Pad`, placeholder: `e.g. 3` },
+              { key: `feet`, label: `Foot Position`, defaultVal: `90°` }
+            ],
+            note: `RPE 8 — Drive through heels, 2 s isometric contraction at the top.`
+          },
+          {
+            id: `F3`,
+            machineKey: `lat_pulldown`,
+            num: `3`,
+            name: `Matrix Lat Pulldown (Neutral Grip)`,
+            warmupType: `accl1`,
+            warmupLabel: `1× Acclimatization`,
+            target: `3 × 10–12`,
+            targetSets: 3,
+            restSec: 90,
+            restLabel: `90 s`,
+            defaultEst: 35,
+            reentryEst: 30,
+            isBodyweight: false,
+            settingsFields: [
+              { key: `thigh`, label: `Thigh Pad`, placeholder: `e.g. 4` },
+              { key: `grip`, label: `Grip`, defaultVal: `Neutral` }
+            ],
+            note: `RPE 7.5–8 — Chest lifted, pull elbows toward waist without swinging.`
+          },
+          {
+            id: `F4`,
+            machineKey: `chest_press`,
+            num: `4`,
+            name: `Matrix Converging Chest Press`,
+            warmupType: `accl1`,
+            warmupLabel: `1× Acclimatization`,
+            target: `3 × 10–12`,
+            targetSets: 3,
+            restSec: 90,
+            restLabel: `90 s`,
+            defaultEst: 25,
+            reentryEst: 22.5,
+            isBodyweight: false,
+            settingsFields: [
+              { key: `seat`, label: `Seat`, placeholder: `handles at mid-chest` }
+            ],
+            note: `RPE 7.5 — Upper back firmly supported, elbows at 45–60° from torso.`
+          },
+          {
+            id: `F5`,
+            machineKey: `lateral_raise`,
+            num: `5`,
+            name: `Shoulder Lateral Raise (Machine / Cable)`,
+            warmupType: `direct`,
+            warmupLabel: `Direct S1–S3`,
+            target: `3 × 12–15`,
+            targetSets: 3,
+            restSec: 60,
+            restLabel: `60 s`,
+            defaultEst: 10,
+            reentryEst: 7.5,
+            isBodyweight: false,
+            settingsFields: [
+              { key: `seat`, label: `Seat`, placeholder: `e.g. 4` },
+              { key: `pulley`, label: `Pulley Height`, placeholder: `e.g. 2` }
+            ],
+            note: `RPE 8 — Pure side-delt isolation, controlled 2 s lowering phase.`
+          },
+          {
+            id: `F6`,
+            machineKey: `biceps_curl`,
+            num: `6`,
+            name: `Cable Biceps Curl (Low Pulley)`,
+            warmupType: `direct`,
+            warmupLabel: `Direct S1`,
+            target: `1 × 10–12`,
+            targetSets: 1,
+            restSec: 60,
+            restLabel: `60 s`,
+            defaultEst: 15,
+            reentryEst: 12.5,
+            isBodyweight: false,
+            settingsFields: [
+              { key: `pulley`, label: `Pulley / Attachment`, defaultVal: `Low pulley / EZ-curl bar` }
+            ],
+            note: `RPE 8 — Exactly 1 hard working set! Elbows pinned at sides.`
+          },
+          {
+            id: `F7`,
+            machineKey: `triceps_pushdown`,
+            num: `7`,
+            name: `Cable Triceps Rope Pushdown`,
+            warmupType: `direct`,
+            warmupLabel: `Direct S1`,
+            target: `1 × 10–12`,
+            targetSets: 1,
+            restSec: 60,
+            restLabel: `60 s`,
+            defaultEst: 15,
+            reentryEst: 12.5,
+            isBodyweight: false,
+            settingsFields: [
+              { key: `pulley`, label: `Pulley / Attachment`, defaultVal: `High pulley / rope` }
+            ],
+            note: `RPE 8 — Exactly 1 hard working set! Spread rope at the bottom.`
+          },
+          {
+            id: `F8a`,
+            machineKey: `mcgill_mat`,
+            num: `8A`,
+            name: `McGill Core: Bird-Dog`,
+            warmupType: `core`,
+            warmupLabel: `Core Isometrics`,
+            target: `2 × 4–3–2 holds`,
+            targetSets: 2,
+            restSec: 45,
+            restLabel: `45 s`,
+            defaultEst: 0,
+            reentryEst: 0,
+            isBodyweight: true,
+            settingsFields: [
+              { key: `setup`, label: `Station`, defaultVal: `Mat / bodyweight` }
+            ],
+            note: `Spinal reset, zero pelvic rotation, 6–8 s holds.`
+          },
+          {
+            id: `F8b`,
+            machineKey: `mcgill_mat`,
+            num: `8B`,
+            name: `McGill Core: Side Plank`,
+            warmupType: `core`,
+            warmupLabel: `Core Isometrics`,
+            target: `2 × 4–3–2 holds`,
+            targetSets: 2,
+            restSec: 45,
+            restLabel: `45 s`,
+            defaultEst: 0,
+            reentryEst: 0,
+            isBodyweight: true,
+            settingsFields: [
+              { key: `setup`, label: `Station`, defaultVal: `Mat / bodyweight` }
+            ],
+            note: `Isometric pelvic and oblique stability.`
+          }
+        ]
+      }
+    };
+
+    const DAY_KEYS = [`LOWER`, `UPPER`, `FULL`];
+    const STORAGE_KEY = `gym_tracker_women_v2_en`;
+
+    let appState = {
+      activeDay: `LOWER`,
+      currentStepByDay: { LOWER: 0, UPPER: 0, FULL: 0 },
+      stepViewMode: `step`,
+      intensityMode: `standard`,
+      roundingMode: `exact`,
+      alwaysOnDisplay: false,
+      soundOn: true,
+      timerVolume: 85,
+      prep: {
+        LOWER: { cardio: false, mcgill: false },
+        UPPER: { cardio: false, mcgill: false },
+        FULL: { cardio: false, mcgill: false }
+      },
+      machineSettings: {},
+      exerciseRecords: {},
+      logs: {}
+    };
+
+    let timerState = {
+      totalSec: 90,
+      remainingSec: 90,
+      endTime: null,
+      warned10: false,
+      hasStarted: false,
+      running: false,
+      done: false,
+      soundOn: true,
+      contextLabel: `Ready`,
+      intervalId: null
+    };
+
+    let audioCtx = null;
+    let wakeLockSentinel = null;
+    let saveNoticeTimers = {};
+
+    function getExerciseMeta(exId) {
+      for (let d = 0; d < DAY_KEYS.length; d++) {
+        const list = WORKOUT_PLAN[DAY_KEYS[d]].exercises;
+        for (let i = 0; i < list.length; i++) {
+          if (list[i].id === exId) return list[i];
+        }
+      }
+      return null;
+    }
+
+    function getMachineBucket(ex) {
+      return ex.machineKey || ex.id;
+    }
+
+    function getPreferredEstWeight(ex) {
+      const rec = appState.exerciseRecords[ex.id];
+      if (rec && typeof rec.lastWeight === `number` && rec.lastWeight > 0) {
+        if (appState.intensityMode === `reentry`) {
+          const deload = Math.round((rec.lastWeight * 0.9) / 2.5) * 2.5;
+          return deload > 0 ? deload : ex.reentryEst;
+        }
+        return rec.lastWeight;
+      }
+      return appState.intensityMode === `reentry` ? ex.reentryEst : ex.defaultEst;
+    }
+
+    function ensureExerciseLog(ex) {
+      if (!appState.logs[ex.id]) {
+        appState.logs[ex.id] = {
+          estWeight: getPreferredEstWeight(ex),
+          warmupDone: {},
+          sets: [{ w: ``, r: `` }, { w: ``, r: `` }, { w: ``, r: `` }, { w: ``, r: `` }],
+          rpe: ``
+        };
+      }
+      const bucket = getMachineBucket(ex);
+      if (!appState.machineSettings[bucket]) {
+        appState.machineSettings[bucket] = {};
+      }
+      for (let i = 0; i < ex.settingsFields.length; i++) {
+        const f = ex.settingsFields[i];
+        const cur = appState.machineSettings[bucket][f.key];
+        if ((cur === undefined || cur === null || String(cur).trim() === ``) && f.defaultVal) {
+          appState.machineSettings[bucket][f.key] = f.defaultVal;
+        } else if (cur === undefined) {
+          appState.machineSettings[bucket][f.key] = ``;
+        }
+      }
+    }
+
+    function initDefaultState() {
+      for (let d = 0; d < DAY_KEYS.length; d++) {
+        const list = WORKOUT_PLAN[DAY_KEYS[d]].exercises;
+        for (let i = 0; i < list.length; i++) ensureExerciseLog(list[i]);
+      }
+    }
+
+    async function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    function mergeSavedState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (saved.activeDay && WORKOUT_PLAN[saved.activeDay]) appState.activeDay = saved.activeDay;
+      if (saved.currentStepByDay && typeof saved.currentStepByDay === `object`) {
+        DAY_KEYS.forEach((k) => {
+          if (typeof saved.currentStepByDay[k] === `number` && saved.currentStepByDay[k] >= 0) {
+            appState.currentStepByDay[k] = Math.floor(saved.currentStepByDay[k]);
+          }
+        });
+      }
+      if (saved.stepViewMode === `step` || saved.stepViewMode === `all`) appState.stepViewMode = saved.stepViewMode;
+      if (saved.intensityMode === `standard` || saved.intensityMode === `reentry`) appState.intensityMode = saved.intensityMode;
+      if (saved.roundingMode === `exact` || saved.roundingMode === `plates`) appState.roundingMode = saved.roundingMode;
+      if (typeof saved.alwaysOnDisplay === `boolean`) appState.alwaysOnDisplay = saved.alwaysOnDisplay;
+      if (typeof saved.soundOn === `boolean`) {
+        appState.soundOn = saved.soundOn;
+        timerState.soundOn = saved.soundOn;
+      }
+      if (typeof saved.timerVolume === `number` && !isNaN(saved.timerVolume)) {
+        appState.timerVolume = Math.min(100, Math.max(0, Math.round(saved.timerVolume)));
+      }
+      if (saved.prep && typeof saved.prep === `object`) {
+        DAY_KEYS.forEach((k) => {
+          if (saved.prep[k]) {
+            appState.prep[k] = {
+              cardio: Boolean(saved.prep[k].cardio),
+              mcgill: Boolean(saved.prep[k].mcgill)
+            };
+          }
+        });
+      }
+      if (saved.machineSettings && typeof saved.machineSettings === `object`) {
+        appState.machineSettings = Object.assign({}, appState.machineSettings, saved.machineSettings);
+      }
+      if (saved.exerciseRecords && typeof saved.exerciseRecords === `object`) {
+        appState.exerciseRecords = Object.assign({}, appState.exerciseRecords, saved.exerciseRecords);
+      }
+      if (saved.logs && typeof saved.logs === `object`) {
+        appState.logs = Object.assign({}, appState.logs, saved.logs);
+      }
+      initDefaultState();
+    }
+
+    function formatNumEn(num) {
+      if (num === null || num === undefined || isNaN(num)) return `0`;
+      const rounded = Math.round(num * 10) / 10;
+      return String(rounded);
+    }
+
+    function formatIntEn(num) {
+      return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, `,`);
+    }
+
+    function calcWarmupWeight(estWeight, pct) {
+      const w = parseFloat(String(estWeight).replace(`,`, `.`));
+      if (isNaN(w) || w <= 0) return `—`;
+      const raw = w * pct;
+      if (appState.roundingMode === `plates`) return formatNumEn(Math.round(raw / 2.5) * 2.5);
+      return formatNumEn(Math.round(raw * 10) / 10);
+    }
+
+    function getWarmupSpec(ex) {
+      if (ex.warmupType === `full`) {
+        return [
+          { code: `W1`, pct: 0.50, pctLabel: `50 %`, reps: `10 reps`, rest: 45, restLabel: `45 s` },
+          { code: `W2`, pct: 0.75, pctLabel: `75 %`, reps: `5 reps`, rest: 60, restLabel: `60 s` },
+          { code: `W3`, pct: 0.90, pctLabel: `90 %`, reps: `2 reps`, rest: 75, restLabel: `60–90 s` }
+        ];
+      }
+      if (ex.warmupType === `accl1`) {
+        return [
+          { code: `W1`, pct: 0.50, pctLabel: `50 %`, reps: `6 reps`, rest: 45, restLabel: `45 s` }
+        ];
+      }
+      return [];
+    }
+
+    function computeExerciseStats(ex) {
+      const log = appState.logs[ex.id];
+      let maxW = 0, vol = 0, filledSets = 0;
+      for (let i = 0; i < 4; i++) {
+        const s = log.sets[i];
+        const w = parseFloat(String(s.w).replace(`,`, `.`));
+        const r = parseFloat(String(s.r).replace(`,`, `.`));
+        const hasW = !isNaN(w) && w >= 0 && String(s.w).trim() !== ``;
+        const hasR = !isNaN(r) && r > 0 && String(s.r).trim() !== ``;
+        if (ex.isBodyweight) {
+          if (hasR) filledSets++;
+        } else if (hasW && hasR) {
+          filledSets++;
+          if (w > maxW) maxW = w;
+          vol += w * r;
+        }
+      }
+      return { maxW, vol: Math.round(vol), filledSets };
+    }
+
+    function commitDayToRecords(dayKey) {
+      const targetDay = dayKey || appState.activeDay;
+      const list = WORKOUT_PLAN[targetDay].exercises;
+      const todayStr = new Date().toISOString().slice(0, 10);
+      let updatedCount = 0;
+
+      for (let i = 0; i < list.length; i++) {
+        const ex = list[i];
+        ensureExerciseLog(ex);
+        const log = appState.logs[ex.id];
+        const stats = computeExerciseStats(ex);
+        if (stats.filledSets === 0) continue;
+
+        const repsList = [];
+        let bestRepsAtMax = 0;
+        for (let s = 0; s < 4; s++) {
+          const sObj = log.sets[s];
+          const w = parseFloat(String(sObj.w).replace(`,`, `.`));
+          const r = parseFloat(String(sObj.r).replace(`,`, `.`));
+          if (ex.isBodyweight) {
+            if (!isNaN(r) && r > 0) {
+              repsList.push(String(r));
+              if (r > bestRepsAtMax) bestRepsAtMax = r;
+            }
+          } else if (!isNaN(w) && w >= 0 && !isNaN(r) && r > 0) {
+            repsList.push(String(r));
+            if (w === stats.maxW && r > bestRepsAtMax) bestRepsAtMax = r;
+          }
+        }
+
+        const prev = appState.exerciseRecords[ex.id] || { prWeight: 0, prReps: 0 };
+        let nextPrW = prev.prWeight || 0;
+        let nextPrReps = prev.prReps || 0;
+
+        if (ex.isBodyweight) {
+          if (bestRepsAtMax >= nextPrReps) {
+            nextPrW = 0;
+            nextPrReps = bestRepsAtMax;
+          }
+        } else if (stats.maxW > nextPrW || (stats.maxW === nextPrW && bestRepsAtMax > nextPrReps)) {
+          nextPrW = stats.maxW;
+          nextPrReps = bestRepsAtMax;
+        }
+
+        appState.exerciseRecords[ex.id] = {
+          prWeight: nextPrW,
+          prReps: nextPrReps,
+          lastWeight: ex.isBodyweight ? 0 : stats.maxW,
+          lastReps: repsList,
+          lastRpe: log.rpe || ``,
+          updatedAt: todayStr
+        };
+        updatedCount++;
+      }
+      return updatedCount;
+    }
+
+    function saveCurrentToRecords(btn) {
+      const count = commitDayToRecords(appState.activeDay);
+      persistState();
+      renderExercises();
+      if (btn) {
+        const orig = btn.dataset.origLabel || btn.textContent.trim();
+        btn.dataset.origLabel = orig;
+        btn.textContent = count > 0 ? `Saved (${count}) ✓` : `No sets to save`;
+        setTimeout(() => { btn.textContent = orig; }, 2200);
+      }
+    }
+
+    function buildHistoryHtml(ex, stats) {
+      const rec = appState.exerciseRecords[ex.id];
+      const isNewLivePr = !ex.isBodyweight && rec && rec.prWeight > 0 && stats.maxW > rec.prWeight;
+
+      if (!rec) {
+        return `<span class="font-body text-body-sm text-text-secondary">History: no previous log yet (saved automatically on session reset)</span>`;
+      }
+
+      const lastText = ex.isBodyweight
+        ? `Last: ${rec.lastReps.join(`, `)} reps${rec.lastRpe ? ` · RPE ${rec.lastRpe}` : ``}`
+        : `Last: ${formatNumEn(rec.lastWeight)} kg (${rec.lastReps.join(`, `)})${rec.lastRpe ? ` · RPE ${rec.lastRpe}` : ``}`;
+
+      const prText = ex.isBodyweight
+        ? `PR: ${rec.prReps} reps`
+        : `PR: ${formatNumEn(rec.prWeight)} kg × ${rec.prReps}`;
+
+      return `
+        <span class="px-2.5 py-0.5 rounded bg-surface-well text-text-secondary font-label text-micro-label tabular-nums">${escapeHtml(lastText)}</span>
+        <span class="px-2.5 py-0.5 rounded bg-primary-tint text-on-primary-tint font-label text-micro-label font-bold tabular-nums">${escapeHtml(prText)}</span>
+        ${isNewLivePr ? `<span class="px-2.5 py-0.5 rounded bg-alert-spine-tint text-on-alert-spine-tint font-label text-micro-label font-bold uppercase">NEW PR!</span>` : ``}
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function openMobileMenu() {
+      document.getElementById(`menuOverlay`)?.classList.remove(`hidden`);
+      document.getElementById(`daySelectorBtn`)?.setAttribute(`aria-expanded`, `true`);
+    }
+
+    function closeMobileMenu() {
+      document.getElementById(`menuOverlay`)?.classList.add(`hidden`);
+      document.getElementById(`daySelectorBtn`)?.setAttribute(`aria-expanded`, `false`);
+    }
+
+    function toggleMcgillCard() {
+      const btn = document.getElementById(`mcgillToggleBtn`);
+      const body = document.getElementById(`mcgillBody`);
+      const chev = document.getElementById(`mcgillChevron`);
+      if (!btn || !body) return;
+      const open = btn.getAttribute(`aria-expanded`) === `true`;
+      btn.setAttribute(`aria-expanded`, String(!open));
+      body.classList.toggle(`hidden`, open);
+      body.classList.toggle(`flex`, !open);
+      if (chev) chev.textContent = open ? `expand_more` : `expand_less`;
+    }
+
+    function getCurrentStep() {
+      return appState.currentStepByDay[appState.activeDay] || 0;
+    }
+
+    function setCurrentStep(val) {
+      appState.currentStepByDay[appState.activeDay] = val;
+    }
+
+    function getMaxStepIndex() {
+      return WORKOUT_PLAN[appState.activeDay].exercises.length + 1;
+    }
+
+    function goToStep(stepIdx, shouldScroll = true) {
+      const maxStep = getMaxStepIndex();
+      setCurrentStep(Math.min(maxStep, Math.max(0, stepIdx)));
+      persistState();
+      renderStepNavigation();
+      renderExercises();
+      if (shouldScroll) {
+        const navBar = document.getElementById(`step-nav-bar`);
+        if (navBar && typeof navBar.scrollIntoView === `function`) {
+          navBar.scrollIntoView({ behavior: `smooth`, block: `start` });
+        }
+      }
+    }
+
+    function toggleStepViewMode() {
+      appState.stepViewMode = appState.stepViewMode === `all` ? `step` : `all`;
+      persistState();
+      renderStepNavigation();
+      renderExercises();
+    }
+
+    function renderStepNavigation() {
+      const plan = WORKOUT_PLAN[appState.activeDay];
+      const totalSteps = plan.exercises.length + 2;
+      const maxStep = getMaxStepIndex();
+      if (getCurrentStep() > maxStep) setCurrentStep(0);
+
+      const isStepMode = appState.stepViewMode !== `all`;
+      const step = getCurrentStep();
+
+      const badge = document.getElementById(`step-counter-badge`);
+      const titleLbl = document.getElementById(`step-title-label`);
+      const fill = document.getElementById(`step-progress-fill`);
+      const toggleBtn = document.getElementById(`btn-toggle-view-mode`);
+      const pillsRow = document.getElementById(`step-pills-row`);
+
+      let stepTitle = `Warm-Up & Protocol`;
+      if (step >= 1 && step <= plan.exercises.length) {
+        const curEx = plan.exercises[step - 1];
+        stepTitle = `#${curEx.num} ${curEx.name}`;
+      } else if (step === maxStep) {
+        stepTitle = `Session Summary & Export`;
+      }
+
+      if (badge) badge.textContent = isStepMode ? `STEP ${step + 1} / ${totalSteps}` : `ALL SECTIONS (${totalSteps})`;
+      if (titleLbl) titleLbl.textContent = isStepMode ? stepTitle : `Full Session View`;
+      if (fill) {
+        const pct = isStepMode ? Math.round(((step + 1) / totalSteps) * 100) : 100;
+        fill.style.width = `${pct}%`;
+      }
+      if (toggleBtn) toggleBtn.textContent = isStepMode ? `Show All` : `Step-by-Step`;
+
+      if (pillsRow) {
+        const dayPrep = appState.prep[appState.activeDay] || { cardio: false, mcgill: false };
+        const prepDone = Boolean(dayPrep.cardio && dayPrep.mcgill);
+        let pillsHtml = ``;
+        const makePill = (idx, label, isDone) => {
+          const isCurrent = isStepMode && step === idx;
+          let cls = `min-h-[30px] px-2.5 py-0.5 rounded font-label text-micro-label tabular-nums border transition-colors `;
+          if (isCurrent) {
+            cls += `bg-primary text-on-primary border-primary font-bold`;
+          } else if (isDone) {
+            cls += `bg-primary-tint text-on-primary-tint border-primary/40 font-bold`;
+          } else {
+            cls += `bg-surface-well text-text-secondary border-outline hover:text-text-primary`;
+          }
+          return `<button type="button" onclick="goToStep(${idx})" class="${cls}">${escapeHtml(label)}</button>`;
+        };
+
+        pillsHtml += makePill(0, `Warm-Up`, prepDone);
+        for (let i = 0; i < plan.exercises.length; i++) {
+          const ex = plan.exercises[i];
+          const st = computeExerciseStats(ex);
+          pillsHtml += makePill(i + 1, ex.num, st.filledSets >= ex.targetSets);
+        }
+        pillsHtml += makePill(maxStep, `Report`, false);
+        pillsRow.innerHTML = pillsHtml;
+      }
+
+      const warmupCard = document.getElementById(`step-warmup-card`);
+      const warmupFooter = document.getElementById(`warmup-step-footer`);
+      const warmupNextLbl = document.getElementById(`warmup-next-label`);
+      const reportCard = document.getElementById(`step-report-card`);
+      const reportFooter = document.getElementById(`report-step-footer`);
+
+      if (warmupNextLbl && plan.exercises.length > 0) {
+        warmupNextLbl.textContent = `Next: #${plan.exercises[0].num} ${plan.exercises[0].name}`;
+      }
+      if (warmupCard) warmupCard.classList.toggle(`hidden`, isStepMode && step !== 0);
+      if (warmupFooter) warmupFooter.classList.toggle(`hidden`, !isStepMode);
+      if (reportCard) reportCard.classList.toggle(`hidden`, isStepMode && step !== maxStep);
+      if (reportFooter) reportFooter.classList.toggle(`hidden`, !isStepMode);
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderModeControls();
+      renderPrepChecklist();
+      renderStepNavigation();
+      renderExercises();
+      renderSummaryAndReport();
+    }
+
+    function renderTabs() {
+      const dActive = `desktop-day-tab min-h-[36px] px-gutter-md py-1 rounded bg-primary-tint text-on-primary-tint border border-primary font-label text-body-sm font-bold`;
+      const dInactive = `desktop-day-tab min-h-[36px] px-gutter-md py-1 rounded text-text-secondary hover:text-text-primary border border-transparent font-label text-body-sm`;
+      const mActive = `min-h-[40px] rounded bg-primary-tint text-on-primary-tint border border-primary font-label text-body-sm font-bold`;
+      const mInactive = `min-h-[40px] rounded text-text-secondary border border-transparent font-label text-body-sm`;
+
+      DAY_KEYS.forEach((d) => {
+        const active = d === appState.activeDay;
+        const tab = document.getElementById(`tab-${d}`);
+        if (tab) {
+          tab.setAttribute(`aria-selected`, String(active));
+          tab.className = active ? dActive : dInactive;
+        }
+        const mTab = document.getElementById(`mobile-tab-${d}`);
+        if (mTab) {
+          mTab.setAttribute(`aria-pressed`, String(active));
+          mTab.className = active ? mActive : mInactive;
+        }
+      });
+
+      const plan = WORKOUT_PLAN[appState.activeDay];
+      const curLabel = document.getElementById(`currentDayLabel`);
+      if (curLabel) curLabel.textContent = plan.shortLabel;
+
+      const heading = document.getElementById(`day-heading`);
+      const sub = document.getElementById(`day-subheading`);
+      const metaBadge = document.getElementById(`day-badge-meta`);
+      if (heading) heading.textContent = plan.heading;
+      if (sub) sub.textContent = plan.subheading;
+      if (metaBadge) metaBadge.textContent = plan.metaBadge;
+
+      const prepTitle = document.getElementById(`prep-mcgill-title`);
+      const prepDesc = document.getElementById(`prep-mcgill-desc`);
+      if (prepTitle && plan.prepTitle) prepTitle.textContent = plan.prepTitle;
+      if (prepDesc && plan.prepDesc) prepDesc.textContent = plan.prepDesc;
+    }
+
+    function renderModeControls() {
+      const isStd = appState.intensityMode === `standard`;
+      const activeCls = `min-h-[38px] rounded bg-primary-tint text-on-primary-tint border border-primary font-label text-body-sm font-bold`;
+      const inactiveCls = `min-h-[38px] rounded bg-surface-well text-text-secondary border border-transparent font-label text-body-sm`;
+
+      const sBtn = document.getElementById(`mode-standard`);
+      const rBtn = document.getElementById(`mode-reentry`);
+      if (sBtn) { sBtn.setAttribute(`aria-pressed`, String(isStd)); sBtn.className = isStd ? activeCls : inactiveCls; }
+      if (rBtn) { rBtn.setAttribute(`aria-pressed`, String(!isStd)); rBtn.className = !isStd ? activeCls : inactiveCls; }
+
+      const msBtn = document.getElementById(`mobile-mode-standard`);
+      const mrBtn = document.getElementById(`mobile-mode-reentry`);
+      const mActive = `min-h-[40px] rounded border border-primary bg-primary-tint text-on-primary-tint font-label text-body-sm font-bold`;
+      const mInactive = `min-h-[40px] rounded border border-outline bg-surface-well text-text-secondary font-label text-body-sm`;
+      if (msBtn) { msBtn.setAttribute(`aria-pressed`, String(isStd)); msBtn.className = isStd ? mActive : mInactive; }
+      if (mrBtn) { mrBtn.setAttribute(`aria-pressed`, String(!isStd)); mrBtn.className = !isStd ? mActive : mInactive; }
+
+      const isExact = appState.roundingMode === `exact`;
+      const eBtn = document.getElementById(`round-exact`);
+      const pBtn = document.getElementById(`round-plates`);
+      if (eBtn) { eBtn.setAttribute(`aria-pressed`, String(isExact)); eBtn.className = isExact ? activeCls : inactiveCls; }
+      if (pBtn) { pBtn.setAttribute(`aria-pressed`, String(!isExact)); pBtn.className = !isExact ? activeCls : inactiveCls; }
+
+      const meBtn = document.getElementById(`mobile-round-exact`);
+      const mpBtn = document.getElementById(`mobile-round-plates`);
+      if (meBtn) { meBtn.setAttribute(`aria-pressed`, String(isExact)); meBtn.className = isExact ? mActive : mInactive; }
+      if (mpBtn) { mpBtn.setAttribute(`aria-pressed`, String(!isExact)); mpBtn.className = !isExact ? mActive : mInactive; }
+
+      const mobMode = document.getElementById(`mobileModeKpi`);
+      const mobCap = document.getElementById(`mobileRpeCapKpi`);
+      if (mobMode) mobMode.textContent = isStd ? `Standard` : `Deload`;
+      if (mobCap) mobCap.textContent = isStd ? `7.5–8.0` : `6.5–7.0`;
+    }
+
+    function renderPrepChecklist() {
+      const p = appState.prep[appState.activeDay] || { cardio: false, mcgill: false };
+      const c1 = document.getElementById(`prep-cardio`);
+      const c2 = document.getElementById(`prep-mcgill`);
+      if (c1) c1.checked = Boolean(p.cardio);
+      if (c2) c2.checked = Boolean(p.mcgill);
+      const done = (p.cardio ? 1 : 0) + (p.mcgill ? 1 : 0);
+      const prog = document.getElementById(`mcgillProgressText`);
+      if (prog) prog.textContent = `${done}/2`;
+    }
+
+    function renderExercises() {
+      const container = document.getElementById(`exercise-list`);
+      if (!container) return;
+      const plan = WORKOUT_PLAN[appState.activeDay];
+      let html = ``;
+
+      const isStepMode = appState.stepViewMode !== `all`;
+      const curStep = getCurrentStep();
+
+      for (let i = 0; i < plan.exercises.length; i++) {
+        const exStep = i + 1;
+        if (isStepMode && curStep !== exStep) continue;
+        const ex = plan.exercises[i];
+        ensureExerciseLog(ex);
+        const log = appState.logs[ex.id];
+        const bucket = getMachineBucket(ex);
+        const settings = appState.machineSettings[bucket] || {};
+        const stats = computeExerciseStats(ex);
+        const warmups = getWarmupSpec(ex);
+
+        let settingsHtml = ``;
+        for (let s = 0; s < ex.settingsFields.length; s++) {
+          const f = ex.settingsFields[s];
+          const val = settings[f.key] !== undefined ? settings[f.key] : ``;
+          settingsHtml += `
+            <div class="flex flex-col gap-1">
+              <label for="ms-${ex.id}-${f.key}" class="font-label text-micro-label uppercase text-text-secondary">${escapeHtml(f.label)}</label>
+              <input type="text" id="ms-${ex.id}-${f.key}" value="${escapeHtml(val)}" placeholder="${escapeHtml(f.placeholder || ``)}"
+                oninput="updateMachineSetting('${ex.id}', '${f.key}', this.value)"
+                class="min-h-[38px] w-full rounded bg-surface border border-outline px-2.5 py-1 font-body text-body-sm font-semibold text-text-primary">
+            </div>
+          `;
+        }
+
+        let pillsHtml = ``;
+        for (let w = 0; w < warmups.length; w++) {
+          const wu = warmups[w];
+          const calcW = calcWarmupWeight(log.estWeight, wu.pct);
+          const isDone = Boolean(log.warmupDone && log.warmupDone[wu.code]);
+          pillsHtml += `
+            <button type="button" aria-pressed="${isDone ? `true` : `false`}"
+              onclick="toggleWarmupDone('${ex.id}', '${wu.code}', ${wu.rest}, '${escapeHtml(ex.name)}')"
+              class="flex flex-col gap-0.5 p-2.5 rounded border text-left transition-colors ${isDone ? `bg-primary-tint border-primary` : `bg-surface border-outline hover:bg-surface-well`}">
+              <span class="flex items-center justify-between font-label text-micro-label uppercase ${isDone ? `text-on-primary-tint` : `text-text-secondary`}">
+                <span>${wu.code} (${wu.pctLabel})</span>
+                <span>${isDone ? `✓` : wu.restLabel}</span>
+              </span>
+              <span class="font-title text-body-md font-bold text-text-primary tabular-nums">${calcW} kg × ${wu.reps}</span>
+            </button>
+          `;
+        }
+
+        const warmupHtml = `
+          <div class="rounded bg-canvas border border-outline/80 p-gutter-md flex flex-col gap-2.5">
+            <div class="flex flex-wrap items-end justify-between gap-2">
+              <div class="flex items-end gap-1.5 flex-wrap">
+                <div class="flex flex-col gap-1 w-28">
+                  <label for="est-${ex.id}" class="font-label text-micro-label uppercase text-text-secondary">Est. (kg)</label>
+                  <input type="number" step="0.5" min="0" inputmode="decimal" id="est-${ex.id}"
+                    value="${log.estWeight !== `` ? escapeHtml(log.estWeight) : ``}"
+                    oninput="updateEstWeight('${ex.id}', this.value)"
+                    class="min-h-[38px] w-full rounded bg-surface border border-outline px-2.5 py-1 font-label text-label-lg text-text-primary tabular-nums">
+                </div>
+                <button type="button" onclick="stepEstWeight('${ex.id}', -2.5)" class="min-w-[38px] min-h-[38px] px-2 rounded bg-surface border border-outline font-label text-body-sm font-bold hover:bg-surface-well tabular-nums">−2.5</button>
+                <button type="button" onclick="stepEstWeight('${ex.id}', 2.5)" class="min-w-[38px] min-h-[38px] px-2 rounded bg-surface border border-outline font-label text-body-sm font-bold hover:bg-surface-well tabular-nums">+2.5</button>
+              </div>
+              <span class="font-label text-micro-label uppercase text-text-secondary">${warmups.length > 0 ? `Excluded from volume` : `No W1–W3`}</span>
+            </div>
+            ${warmups.length > 0 ? `<div id="wgrid-${ex.id}" class="grid grid-cols-1 sm:grid-cols-3 gap-2">${pillsHtml}</div>` : `<div id="wgrid-${ex.id}" hidden></div>`}
+          </div>
+        `;
+
+        let setsHtml = ``;
+        const maxVisibleSets = ex.targetSets === 1 ? 2 : 4;
+        for (let idx = 0; idx < maxVisibleSets; idx++) {
+          const sObj = log.sets[idx];
+          const isOptional = idx >= ex.targetSets;
+          const isFilled = ex.isBodyweight
+            ? String(sObj.r).trim() !== ``
+            : (String(sObj.w).trim() !== `` && String(sObj.r).trim() !== ``);
+
+          setsHtml += `
+            <div id="setbox-${ex.id}-${idx}" class="rounded p-2 border flex flex-col gap-1.5 ${isFilled ? `bg-primary-tint/40 border-primary` : `bg-surface-well border-outline`} ${isOptional ? `border-dashed` : ``}">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-label text-micro-label uppercase font-bold text-text-primary tabular-nums">S${idx + 1}${isOptional ? ` (opt)` : ``}</span>
+                ${isOptional ? `<span class="font-label text-[10px] uppercase text-text-secondary">Optional</span>` : ``}
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <div class="flex flex-col gap-0.5">
+                  <label for="sw-${ex.id}-${idx}" class="font-label text-[10px] uppercase text-text-secondary">${ex.isBodyweight ? `Add. kg` : `Weight`}</label>
+                  <input type="number" step="0.5" min="0" inputmode="decimal" id="sw-${ex.id}-${idx}"
+                    value="${escapeHtml(sObj.w)}" placeholder="${log.estWeight || `0`}"
+                    oninput="updateSetVal('${ex.id}', ${idx}, 'w', this.value)"
+                    class="min-h-[38px] w-full rounded bg-surface border border-outline px-2 py-1 font-label text-label-lg text-text-primary tabular-nums">
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <label for="sr-${ex.id}-${idx}" class="font-label text-[10px] uppercase text-text-secondary">${ex.isBodyweight ? `Holds` : `Reps`}</label>
+                  <input type="number" step="1" min="0" inputmode="numeric" id="sr-${ex.id}-${idx}"
+                    value="${escapeHtml(sObj.r)}" placeholder="0"
+                    oninput="updateSetVal('${ex.id}', ${idx}, 'r', this.value)"
+                    class="min-h-[38px] w-full rounded bg-surface border border-outline px-2 py-1 font-label text-label-lg text-text-primary tabular-nums">
+                </div>
+              </div>
+              ${ex.restSec > 0
+                ? `<button type="button" onclick="startRestTimer(${ex.restSec}, 'S${idx + 1} · ${escapeHtml(ex.name)}')"
+                    class="w-full min-h-[32px] mt-0.5 px-2.5 py-1 rounded bg-primary-tint/80 text-on-primary-tint border border-primary/30 hover:bg-primary hover:text-on-primary active:scale-[0.98] transition-colors inline-flex items-center justify-center gap-1 font-label text-xs font-bold tabular-nums">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">timer</span>
+                    <span>Rest ${ex.restSec} s</span>
+                  </button>`
+                : ``}
+            </div>
+          `;
+        }
+
+        const rpeSelected = log.rpe || ``;
+        const gridColsClass = maxVisibleSets === 2 ? `grid-cols-1 sm:grid-cols-2` : `grid-cols-1 sm:grid-cols-2 xl:grid-cols-4`;
+        const settingsGridClass = ex.settingsFields.length >= 3 ? `grid-cols-1 sm:grid-cols-3` : `grid-cols-1 sm:grid-cols-2`;
+
+        html += `
+          <article id="card-${ex.id}" class="bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <span class="w-7 h-7 rounded bg-primary-tint text-on-primary-tint font-label text-body-sm font-extrabold inline-flex items-center justify-center shrink-0 tabular-nums">${escapeHtml(ex.num)}</span>
+                <div class="min-w-0">
+                  <h3 class="font-title text-title-md text-text-primary">${escapeHtml(ex.name)}</h3>
+                  <div class="flex flex-wrap gap-1.5 mt-1">
+                    <span class="px-2.5 py-0.5 rounded-full bg-alert-spine-tint text-on-alert-spine-tint font-label text-micro-label">${escapeHtml(ex.warmupLabel)}</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-primary-tint text-on-primary-tint font-label text-micro-label">Target: ${escapeHtml(ex.target)}</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface-well text-text-secondary font-label text-micro-label">Rest: ${escapeHtml(ex.restLabel)}</span>
+                  </div>
+                </div>
+              </div>
+              <span id="ex-progress-${ex.id}" class="px-2.5 py-1 rounded-full bg-surface-well text-text-primary font-label text-micro-label uppercase tabular-nums shrink-0">${stats.filledSets} / ${ex.targetSets}</span>
+            </header>
+
+            <div id="history-${ex.id}" class="flex flex-wrap items-center gap-1.5">
+              ${buildHistoryHtml(ex, stats)}
+            </div>
+
+            <div class="rounded bg-surface-well border border-outline/70 p-gutter-md flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-micro-label uppercase text-text-secondary">Matrix Machine Setup</span>
+                <span id="saved-${ex.id}" class="saved-badge font-label text-micro-label text-primary">Saved ✓</span>
+              </div>
+              <div class="grid ${settingsGridClass} gap-2">${settingsHtml}</div>
+            </div>
+
+            ${warmupHtml}
+
+            <div class="flex flex-col gap-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-label text-micro-label uppercase text-text-secondary">Working Sets (${ex.targetSets === 1 ? `S1` : `S1–S3`})</span>
+                <button type="button" id="prefill-btn-${ex.id}" onclick="prefillEstimatedWeight('${ex.id}')"
+                  class="min-h-[34px] px-2.5 py-1 rounded bg-surface border border-outline text-text-primary font-label text-micro-label font-bold hover:bg-surface-well tabular-nums">
+                  Prefill weight (${log.estWeight !== `` && log.estWeight !== null && log.estWeight !== undefined ? escapeHtml(log.estWeight) : `0`} kg)
+                </button>
+              </div>
+              <div class="grid ${gridColsClass} gap-2">${setsHtml}</div>
+            </div>
+
+            <footer class="flex flex-wrap items-end justify-between gap-3 pt-2.5 border-t border-outline/70">
+              <div class="flex items-center gap-5">
+                <div>
+                  <div class="font-label text-micro-label uppercase text-text-secondary">Top Weight</div>
+                  <div id="ex-max-${ex.id}" class="font-title text-title-md font-extrabold text-text-primary tabular-nums">${ex.isBodyweight ? `Bodyweight` : `${formatNumEn(stats.maxW)} kg`}</div>
+                </div>
+                <div>
+                  <div class="font-label text-micro-label uppercase text-text-secondary">Volume</div>
+                  <div id="ex-vol-${ex.id}" class="font-title text-title-md font-extrabold text-text-primary tabular-nums">${formatIntEn(stats.vol)} kg</div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1 w-full sm:w-44">
+                <label for="rpe-${ex.id}" class="font-label text-micro-label uppercase text-text-secondary">RPE (Target 7.5–8)</label>
+                <select id="rpe-${ex.id}" onchange="updateExerciseRpe('${ex.id}', this.value)"
+                  class="min-h-[38px] w-full rounded bg-surface border border-outline px-2.5 py-1 font-label text-body-sm font-bold text-text-primary">
+                  <option value="" ${rpeSelected === `` ? `selected` : ``}>Not logged</option>
+                  <option value="6.5" ${rpeSelected === `6.5` ? `selected` : ``}>RPE 6.5 (Deload)</option>
+                  <option value="7.0" ${rpeSelected === `7.0` ? `selected` : ``}>RPE 7.0 (Light)</option>
+                  <option value="7.5" ${rpeSelected === `7.5` ? `selected` : ``}>RPE 7.5 (Target)</option>
+                  <option value="8.0" ${rpeSelected === `8.0` ? `selected` : ``}>RPE 8.0 (Target Max)</option>
+                  <option value="8.5" ${rpeSelected === `8.5` ? `selected` : ``}>RPE 8.5+ (Over cap)</option>
+                </select>
+              </div>
+            </footer>
+
+            <div class="rounded bg-canvas border-l-4 border-primary px-3 py-2 font-body text-body-sm text-text-secondary">
+              <strong class="text-text-primary">Form &amp; Cues:</strong> ${escapeHtml(ex.note)}
+            </div>
+
+            ${isStepMode ? `
+              <div class="pt-3 border-t border-outline flex items-center justify-between gap-2">
+                <button type="button" onclick="goToStep(${exStep - 1})"
+                  class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded bg-surface border border-outline text-text-primary hover:bg-surface-well font-label text-label-lg shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+                  <span>Back</span>
+                </button>
+                <button type="button" onclick="goToStep(${exStep + 1})"
+                  class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg min-w-0">
+                  <span class="truncate">${i + 1 < plan.exercises.length ? `Next: #${escapeHtml(plan.exercises[i + 1].num)} ${escapeHtml(plan.exercises[i + 1].name)}` : `Next: Finish & Report`}</span>
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            ` : ``}
+          </article>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function updateExerciseLiveDisplays(exId) {
+      const ex = getExerciseMeta(exId);
+      if (!ex) return;
+      const log = appState.logs[ex.id];
+      const stats = computeExerciseStats(ex);
+
+      const maxEl = document.getElementById(`ex-max-${ex.id}`);
+      const volEl = document.getElementById(`ex-vol-${ex.id}`);
+      const progEl = document.getElementById(`ex-progress-${ex.id}`);
+      const histEl = document.getElementById(`history-${ex.id}`);
+      if (maxEl) maxEl.textContent = ex.isBodyweight ? `Bodyweight` : `${formatNumEn(stats.maxW)} kg`;
+      if (volEl) volEl.textContent = `${formatIntEn(stats.vol)} kg`;
+      if (progEl) progEl.textContent = `${stats.filledSets} / ${ex.targetSets}`;
+      if (histEl) histEl.innerHTML = buildHistoryHtml(ex, stats);
+
+      const maxVisibleSets = ex.targetSets === 1 ? 2 : 4;
+      for (let i = 0; i < maxVisibleSets; i++) {
+        const sObj = log.sets[i];
+        const isFilled = ex.isBodyweight
+          ? String(sObj.r).trim() !== ``
+          : (String(sObj.w).trim() !== `` && String(sObj.r).trim() !== ``);
+        const box = document.getElementById(`setbox-${ex.id}-${i}`);
+        if (box) {
+          box.className = `rounded p-2 border flex flex-col gap-1.5 ${isFilled ? `bg-primary-tint/40 border-primary` : `bg-surface-well border-outline`} ${i >= ex.targetSets ? `border-dashed` : ``}`;
+        }
+      }
+
+      renderStepNavigation();
+      renderSummaryAndReport();
+    }
+
+    function renderSummaryAndReport() {
+      const plan = WORKOUT_PLAN[appState.activeDay];
+      let totalVol = 0, totalSets = 0, completedExercises = 0, maxDayW = 0, maxDayEx = ``, maxRpe = 0;
+
+      const reportLines = [
+        `${plan.heading} (${appState.intensityMode === `reentry` ? `Deload` : `Standard`})`,
+        `--------------------------------------------------`
+      ];
+
+      for (let i = 0; i < plan.exercises.length; i++) {
+        const ex = plan.exercises[i];
+        ensureExerciseLog(ex);
+        const log = appState.logs[ex.id];
+        const stats = computeExerciseStats(ex);
+        totalVol += stats.vol;
+        totalSets += stats.filledSets;
+        if (stats.filledSets > 0) completedExercises++;
+        if (stats.maxW > maxDayW) { maxDayW = stats.maxW; maxDayEx = ex.name; }
+        const rpeNum = parseFloat(log.rpe);
+        if (!isNaN(rpeNum) && rpeNum > maxRpe) maxRpe = rpeNum;
+
+        const filledParts = [];
+        for (let s = 0; s < 4; s++) {
+          const sObj = log.sets[s];
+          if (ex.isBodyweight) {
+            if (String(sObj.r).trim() !== ``) filledParts.push(`S${s + 1}: ${sObj.r}`);
+          } else if (String(sObj.w).trim() !== `` && String(sObj.r).trim() !== ``) {
+            filledParts.push(`${sObj.w}×${sObj.r}`);
+          }
+        }
+        if (filledParts.length > 0) {
+          reportLines.push(`${ex.num}. ${ex.name}: ${filledParts.join(`, `)} (${formatIntEn(stats.vol)} kg${log.rpe ? ` | RPE ${log.rpe}` : ``})`);
+        }
+      }
+
+      reportLines.push(`--------------------------------------------------`);
+      reportLines.push(`TOTAL SESSION VOLUME: ${formatIntEn(totalVol)} kg (${totalSets} working sets)`);
+
+      const volFormatted = formatIntEn(totalVol);
+      const elVol = document.getElementById(`kpi-total-volume`);
+      if (elVol) elVol.textContent = `${volFormatted} kg`;
+
+      const mobVol = document.getElementById(`mobileVolumeKpi`);
+      if (mobVol) mobVol.innerHTML = `${volFormatted} <span class="text-body-sm font-label text-text-secondary">kg</span>`;
+
+      const mobSets = document.getElementById(`mobileHeaderSetsBadge`);
+      if (mobSets) mobSets.textContent = `${totalSets} SETS`;
+
+      const elProg = document.getElementById(`kpi-completed-exercises`);
+      if (elProg) elProg.textContent = `${completedExercises} / ${plan.exercises.length}`;
+
+      const elSets = document.getElementById(`kpi-sets-count`);
+      if (elSets) elSets.textContent = `${totalSets} sets logged`;
+
+      const elMax = document.getElementById(`kpi-max-weight`);
+      if (elMax) elMax.textContent = maxDayW > 0 ? `${formatNumEn(maxDayW)} kg` : `— kg`;
+
+      const elMaxEx = document.getElementById(`kpi-max-exercise`);
+      if (elMaxEx) elMaxEx.textContent = maxDayW > 0 ? maxDayEx : `No sets yet`;
+
+      const kpiRpe = document.getElementById(`kpi-rpe-target`);
+      const kpiSafety = document.getElementById(`kpi-safety-status`);
+      const targetText = appState.intensityMode === `reentry` ? `6.5–7.0` : `7.5–8.0`;
+      if (kpiRpe) kpiRpe.textContent = maxRpe > 0 ? `${formatNumEn(maxRpe)} / ${targetText}` : targetText;
+      if (kpiSafety) {
+        if (maxRpe >= 8.5) {
+          kpiSafety.className = `font-body text-body-sm text-destructive font-bold`;
+          kpiSafety.textContent = `Over cap! Reduce load`;
+        } else {
+          kpiSafety.className = `font-body text-body-sm text-primary font-bold`;
+          kpiSafety.textContent = `RIR 2 · Form OK`;
+        }
+      }
+
+      const prev = document.getElementById(`day-report-preview`);
+      if (prev) prev.textContent = reportLines.join(`\n`);
+    }
+
+    function selectDay(dayKey) {
+      if (!WORKOUT_PLAN[dayKey]) return;
+      appState.activeDay = dayKey;
+      renderAll();
+      persistState();
+    }
+
+    function setIntensityMode(mode) {
+      appState.intensityMode = mode;
+      const plan = WORKOUT_PLAN[appState.activeDay];
+      for (let i = 0; i < plan.exercises.length; i++) {
+        const ex = plan.exercises[i];
+        ensureExerciseLog(ex);
+        const log = appState.logs[ex.id];
+        const hasWorkingData = log.sets.some((s) => String(s.w).trim() !== `` || String(s.r).trim() !== ``);
+        if (!hasWorkingData) log.estWeight = getPreferredEstWeight(ex);
+      }
+      renderModeControls();
+      renderExercises();
+      renderSummaryAndReport();
+      persistState();
+    }
+
+    function setRoundingMode(mode) {
+      appState.roundingMode = mode;
+      renderModeControls();
+      renderExercises();
+      persistState();
+    }
+
+    function togglePrepItem(key, checked) {
+      if (!appState.prep[appState.activeDay]) appState.prep[appState.activeDay] = { cardio: false, mcgill: false };
+      appState.prep[appState.activeDay][key] = Boolean(checked);
+      renderPrepChecklist();
+      renderStepNavigation();
+      persistState();
+    }
+
+    function toggleSpinalDrawer() {
+      const drawer = document.getElementById(`spinal-drawer`);
+      const btn = document.getElementById(`btn-toggle-spinal`);
+      if (!drawer || !btn) return;
+      const open = drawer.hasAttribute(`hidden`);
+      if (open) { drawer.removeAttribute(`hidden`); btn.setAttribute(`aria-expanded`, `true`); btn.textContent = `Hide Split Rules`; }
+      else { drawer.setAttribute(`hidden`, ``); btn.setAttribute(`aria-expanded`, `false`); btn.textContent = `Show Split Rules`; }
+    }
+
+    function updateMachineSetting(exId, fieldKey, val) {
+      const ex = getExerciseMeta(exId);
+      const bucket = ex ? getMachineBucket(ex) : exId;
+      if (!appState.machineSettings[bucket]) appState.machineSettings[bucket] = {};
+      appState.machineSettings[bucket][fieldKey] = val;
+      const savedEl = document.getElementById(`saved-${exId}`);
+      if (savedEl) {
+        savedEl.classList.add(`is-visible`);
+        if (saveNoticeTimers[exId]) clearTimeout(saveNoticeTimers[exId]);
+        saveNoticeTimers[exId] = setTimeout(() => savedEl.classList.remove(`is-visible`), 1400);
+      }
+      persistState();
+    }
+
+    function syncEstWeightUI(exId) {
+      const log = appState.logs[exId];
+      const est = log ? log.estWeight : ``;
+      const displayEst = est !== `` && est !== null && est !== undefined ? String(est).trim() : `0`;
+      const prefillBtn = document.getElementById(`prefill-btn-${exId}`);
+      if (prefillBtn) prefillBtn.textContent = `Prefill weight (${displayEst || `0`} kg)`;
+      for (let i = 0; i < 4; i++) {
+        const inp = document.getElementById(`sw-${exId}-${i}`);
+        if (inp) inp.placeholder = displayEst || `0`;
+      }
+    }
+
+    function updateEstWeight(exId, val) {
+      const ex = getExerciseMeta(exId);
+      if (!ex) return;
+      ensureExerciseLog(ex);
+      appState.logs[exId].estWeight = val;
+      refreshWarmupGrid(exId);
+      syncEstWeightUI(exId);
+      persistState();
+    }
+
+    function stepEstWeight(exId, delta) {
+      const ex = getExerciseMeta(exId);
+      if (!ex) return;
+      ensureExerciseLog(ex);
+      const cur = parseFloat(String(appState.logs[exId].estWeight).replace(`,`, `.`)) || 0;
+      const next = Math.max(0, Math.round((cur + delta) * 10) / 10);
+      appState.logs[exId].estWeight = next;
+      const input = document.getElementById(`est-${exId}`);
+      if (input) input.value = next;
+      refreshWarmupGrid(exId);
+      syncEstWeightUI(exId);
+      persistState();
+    }
+
+    function refreshWarmupGrid(exId) {
+      const ex = getExerciseMeta(exId);
+      const grid = document.getElementById(`wgrid-${exId}`);
+      if (!ex || !grid) return;
+      const log = appState.logs[exId];
+      const warmups = getWarmupSpec(ex);
+      let html = ``;
+      for (let w = 0; w < warmups.length; w++) {
+        const wu = warmups[w];
+        const calcW = calcWarmupWeight(log.estWeight, wu.pct);
+        const isDone = Boolean(log.warmupDone && log.warmupDone[wu.code]);
+        html += `
+          <button type="button" aria-pressed="${isDone ? `true` : `false`}"
+            onclick="toggleWarmupDone('${ex.id}', '${wu.code}', ${wu.rest}, '${escapeHtml(ex.name)}')"
+            class="flex flex-col gap-0.5 p-2.5 rounded border text-left transition-colors ${isDone ? `bg-primary-tint border-primary` : `bg-surface border-outline hover:bg-surface-well`}">
+            <span class="flex items-center justify-between font-label text-micro-label uppercase ${isDone ? `text-on-primary-tint` : `text-text-secondary`}">
+              <span>${wu.code} (${wu.pctLabel})</span>
+              <span>${isDone ? `✓` : wu.restLabel}</span>
+            </span>
+            <span class="font-title text-body-md font-bold text-text-primary tabular-nums">${calcW} kg × ${wu.reps}</span>
+          </button>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function toggleWarmupDone(exId, wuCode, restSec, exName) {
+      const ex = getExerciseMeta(exId);
+      if (!ex) return;
+      ensureExerciseLog(ex);
+      if (!appState.logs[exId].warmupDone) appState.logs[exId].warmupDone = {};
+      const next = !appState.logs[exId].warmupDone[wuCode];
+      appState.logs[exId].warmupDone[wuCode] = next;
+      refreshWarmupGrid(exId);
+      if (next && restSec > 0) startRestTimer(restSec, `${wuCode} · ${exName}`);
+      persistState();
+    }
+
+    function updateSetVal(exId, setIdx, key, val) {
+      const ex = getExerciseMeta(exId);
+      if (!ex) return;
+      ensureExerciseLog(ex);
+      appState.logs[exId].sets[setIdx][key] = val;
+      updateExerciseLiveDisplays(exId);
+      persistState();
+    }
+
+    function prefillEstimatedWeight(exId) {
+      const ex = getExerciseMeta(exId);
+      if (!ex) return;
+      ensureExerciseLog(ex);
+      const estInput = document.getElementById(`est-${exId}`);
+      if (estInput && String(estInput.value).trim() !== ``) appState.logs[exId].estWeight = estInput.value;
+      const est = appState.logs[exId].estWeight;
+      if (est === `` || est === null || est === undefined) return;
+      const normalizedEst = String(est).trim().replace(`,`, `.`);
+      if (normalizedEst === ``) return;
+
+      let hasEmptyTarget = false;
+      for (let i = 0; i < ex.targetSets; i++) {
+        if (String(appState.logs[exId].sets[i].w).trim() === ``) { hasEmptyTarget = true; break; }
+      }
+      for (let i = 0; i < ex.targetSets; i++) {
+        if (!hasEmptyTarget || String(appState.logs[exId].sets[i].w).trim() === ``) {
+          appState.logs[exId].sets[i].w = normalizedEst;
+          const inp = document.getElementById(`sw-${exId}-${i}`);
+          if (inp) inp.value = normalizedEst;
+        }
+      }
+      syncEstWeightUI(exId);
+      updateExerciseLiveDisplays(exId);
+      persistState();
+    }
+
+    function updateExerciseRpe(exId, val) {
+      const ex = getExerciseMeta(exId);
+      if (!ex) return;
+      ensureExerciseLog(ex);
+      appState.logs[exId].rpe = val;
+      updateExerciseLiveDisplays(exId);
+      persistState();
+    }
+
+    function resetCurrentDay(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirm Reset?`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) { btn.dataset.armed = `false`; btn.textContent = `Reset Session`; }
+        }, 3500);
+        return;
+      }
+      if (btn) { btn.dataset.armed = `false`; btn.textContent = `Reset Session`; }
+      commitDayToRecords(appState.activeDay);
+      const plan = WORKOUT_PLAN[appState.activeDay];
+      setCurrentStep(0);
+      appState.prep[appState.activeDay] = { cardio: false, mcgill: false };
+      for (let i = 0; i < plan.exercises.length; i++) {
+        const ex = plan.exercises[i];
+        appState.logs[ex.id] = {
+          estWeight: getPreferredEstWeight(ex),
+          warmupDone: {},
+          sets: [{ w: ``, r: `` }, { w: ``, r: `` }, { w: ``, r: `` }, { w: ``, r: `` }],
+          rpe: ``
+        };
+      }
+      closeMobileMenu();
+      renderAll();
+      persistState();
+    }
+
+    function exportDayCsv() {
+      const plan = WORKOUT_PLAN[appState.activeDay];
+      const rows = [[`Session`, `Order`, `Exercise`, `Machine_Setup`, `Est_Weight_kg`, `S1_W`, `S1_R`, `S2_W`, `S2_R`, `S3_W`, `S3_R`, `S4_W`, `S4_R`, `Max_Weight_kg`, `Volume_kg`, `RPE`].join(`,`)];
+      for (let i = 0; i < plan.exercises.length; i++) {
+        const ex = plan.exercises[i];
+        ensureExerciseLog(ex);
+        const log = appState.logs[ex.id];
+        const stats = computeExerciseStats(ex);
+        const bucket = getMachineBucket(ex);
+        const settingsObj = appState.machineSettings[bucket] || {};
+        const settingsStr = Object.keys(settingsObj).map((k) => `${k}:${settingsObj[k]}`).join(`; `);
+        rows.push([
+          plan.id, ex.num, `"${ex.name.replace(/"/g, `""`)}"`, `"${settingsStr.replace(/"/g, `""`)}"`,
+          log.estWeight, log.sets[0].w, log.sets[0].r, log.sets[1].w, log.sets[1].r,
+          log.sets[2].w, log.sets[2].r, log.sets[3].w, log.sets[3].r,
+          stats.maxW, stats.vol, log.rpe
+        ].join(`,`));
+      }
+      const csvContent = `\uFEFF` + rows.join(`\n`);
+      const fileName = `Matrix_Women_Workout_${plan.id}.csv`;
+      const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url; a.download = fileName;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function copySheetsTsv(btn) {
+      const plan = WORKOUT_PLAN[appState.activeDay];
+      const rows = [];
+      for (let i = 0; i < plan.exercises.length; i++) {
+        const ex = plan.exercises[i];
+        ensureExerciseLog(ex);
+        const log = appState.logs[ex.id];
+        const cols = [
+          log.sets[0].w, log.sets[0].r, log.sets[1].w, log.sets[1].r,
+          log.sets[2].w, log.sets[2].r, log.sets[3].w, log.sets[3].r
+        ].map((v) => (v === null || v === undefined ? `` : String(v).trim().replace(/\t|\n/g, ` `)));
+        rows.push(cols.join(`\t`));
+      }
+      const tsv = rows.join(`\n`);
+      const doneFeedback = () => {
+        if (!btn) return;
+        const orig = btn.dataset.origLabel || btn.innerHTML;
+        btn.dataset.origLabel = orig;
+        btn.textContent = `Copied ✓`;
+        setTimeout(() => { btn.innerHTML = orig; }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(tsv).then(doneFeedback).catch(() => window.prompt(`TSV for Google Sheets (paste into column R):`, tsv));
+      } else {
+        window.prompt(`TSV for Google Sheets (paste into column R):`, tsv);
+      }
+    }
+
+    function copyDaySummary() {
+      const preview = document.getElementById(`day-report-preview`);
+      const feedback = document.getElementById(`copy-feedback`);
+      if (preview && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(preview.textContent).then(() => {
+          if (feedback) { feedback.textContent = `Copied ✓`; setTimeout(() => { feedback.textContent = ``; }, 2200); }
+        }).catch(() => {});
+      }
+    }
+
+    function exportBackupJson() {
+      const payload = {
+        version: `women-workout-v2-en`,
+        exportedAt: new Date().toISOString(),
+        activeDay: appState.activeDay,
+        intensityMode: appState.intensityMode,
+        roundingMode: appState.roundingMode,
+        machineSettings: appState.machineSettings,
+        exerciseRecords: appState.exerciseRecords,
+        logs: appState.logs
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: `application/json` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = `matrix-women-v2-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function triggerImportJson() {
+      const inp = document.getElementById(`importJsonInput`);
+      if (inp) { inp.value = ``; inp.click(); }
+    }
+
+    function handleImportJsonFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const data = JSON.parse(String(e.target.result || `{}`));
+          if (!data || typeof data !== `object`) throw new Error(`Invalid JSON`);
+          if (data.machineSettings && typeof data.machineSettings === `object`) {
+            appState.machineSettings = Object.assign({}, appState.machineSettings, data.machineSettings);
+          }
+          if (data.exerciseRecords && typeof data.exerciseRecords === `object`) {
+            appState.exerciseRecords = Object.assign({}, appState.exerciseRecords, data.exerciseRecords);
+          }
+          if (data.logs && typeof data.logs === `object`) {
+            appState.logs = Object.assign({}, appState.logs, data.logs);
+          }
+          if (data.activeDay && WORKOUT_PLAN[data.activeDay]) appState.activeDay = data.activeDay;
+          if (data.intensityMode === `standard` || data.intensityMode === `reentry`) appState.intensityMode = data.intensityMode;
+          if (data.roundingMode === `exact` || data.roundingMode === `plates`) appState.roundingMode = data.roundingMode;
+          initDefaultState();
+          persistState();
+          renderAll();
+          const feedback = document.getElementById(`copy-feedback`);
+          if (feedback) { feedback.textContent = `Backup restored ✓`; setTimeout(() => { feedback.textContent = ``; }, 2500); }
+        } catch (err) {
+          alert(`Could not read JSON backup file.`);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function formatClock(totalSeconds) {
+      const s = Math.max(0, Math.ceil(totalSeconds));
+      const mins = Math.floor(s / 60);
+      const secs = s % 60;
+      return `${mins < 10 ? `0` : ``}${mins}:${secs < 10 ? `0` : ``}${secs}`;
+    }
+
+    function unlockAudio() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+      } catch (e) {}
+    }
+
+    function getEffectiveGain() {
+      const vol = typeof appState.timerVolume === `number` ? appState.timerVolume : 85;
+      if (!timerState.soundOn || vol <= 0) return 0;
+      return Math.min(0.95, (vol / 100) * 0.95);
+    }
+
+    function playTone(freq, startOffset, durationSec, peakGain) {
+      if (!audioCtx || peakGain <= 0) return;
+      const start = audioCtx.currentTime + startOffset;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = `triangle`;
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.linearRampToValueAtTime(peakGain, start + 0.015);
+      gain.gain.setValueAtTime(peakGain, start + Math.max(0.03, durationSec - 0.06));
+      gain.gain.exponentialRampToValueAtTime(0.001, start + durationSec);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(start);
+      osc.stop(start + durationSec + 0.01);
+    }
+
+    function playWarningBeep() {
+      const peak = getEffectiveGain();
+      if (peak > 0) { try { unlockAudio(); playTone(784, 0, 0.22, peak * 0.85); } catch (e) {} }
+      if (navigator.vibrate) { try { navigator.vibrate(120); } catch (e) {} }
+    }
+
+    function playTimerBeep() {
+      const peak = getEffectiveGain();
+      if (peak > 0) {
+        try {
+          unlockAudio();
+          [880, 880, 1046.5].forEach((f, idx) => playTone(f, idx * 0.24, 0.20, peak));
+        } catch (e) {}
+      }
+      if (navigator.vibrate) { try { navigator.vibrate([200, 100, 200, 100, 300]); } catch (e) {} }
+    }
+
+    function renderVolumeControl() {
+      const slider = document.getElementById(`timer-volume-slider`);
+      const label = document.getElementById(`timer-volume-val`);
+      const mSlider = document.getElementById(`mobile-timer-volume-slider`);
+      const mLabel = document.getElementById(`mobile-timer-volume-val`);
+      const vol = typeof appState.timerVolume === `number` ? appState.timerVolume : 85;
+      if (slider) slider.value = String(vol);
+      if (label) label.textContent = `${vol} %`;
+      if (mSlider) mSlider.value = String(vol);
+      if (mLabel) mLabel.textContent = `${vol} %`;
+    }
+
+    function updateTimerVolume(rawVal, playPreview) {
+      unlockAudio();
+      const vol = Math.min(100, Math.max(0, parseInt(rawVal, 10) || 0));
+      appState.timerVolume = vol;
+      if (vol > 0 && !timerState.soundOn) {
+        timerState.soundOn = true;
+        appState.soundOn = true;
+        renderSoundBtn();
+      }
+      renderVolumeControl();
+      persistState();
+      if (playPreview && vol > 0) { try { playTone(880, 0, 0.14, getEffectiveGain()); } catch (e) {} }
+    }
+
+    function renderSoundBtn() {
+      const on = Boolean(timerState.soundOn);
+      const dBtn = document.getElementById(`btn-timer-sound`);
+      const mBtn = document.getElementById(`mobile-btn-timer-sound`);
+      if (dBtn) {
+        dBtn.setAttribute(`aria-pressed`, String(on));
+        dBtn.textContent = on ? `Sound: On` : `Sound: Off`;
+        dBtn.className = on
+          ? `min-h-[36px] px-2.5 rounded bg-primary-tint text-on-primary-tint border border-primary font-label text-body-sm font-bold`
+          : `min-h-[36px] px-2.5 rounded bg-surface-well text-text-secondary border border-outline font-label text-body-sm`;
+      }
+      if (mBtn) {
+        mBtn.setAttribute(`aria-pressed`, String(on));
+        mBtn.textContent = on ? `Sound: On` : `Sound: Off`;
+        mBtn.className = on
+          ? `min-h-[40px] rounded border border-primary bg-primary-tint text-on-primary-tint font-label text-body-sm font-bold`
+          : `min-h-[40px] rounded border border-outline bg-surface-well text-text-secondary font-label text-body-sm`;
+      }
+    }
+
+    async function requestWakeLock() {
+      if (!(`wakeLock` in navigator) || wakeLockSentinel) return;
+      try { wakeLockSentinel = await navigator.wakeLock.request(`screen`); wakeLockSentinel.addEventListener(`release`, () => { wakeLockSentinel = null; }); } catch (e) { wakeLockSentinel = null; }
+    }
+
+    function releaseWakeLock() {
+      if (!wakeLockSentinel) return;
+      try { wakeLockSentinel.release(); } catch (e) {}
+      wakeLockSentinel = null;
+    }
+
+    function syncWakeLock() {
+      if (appState.alwaysOnDisplay || timerState.running) requestWakeLock();
+      else releaseWakeLock();
+    }
+
+    function renderWakeLockBtn() {
+      const dBtn = document.getElementById(`btn-wake-lock`);
+      const mBtn = document.getElementById(`mobile-btn-wake-lock`);
+      if (!(`wakeLock` in navigator)) {
+        if (dBtn) { dBtn.textContent = `Display: N/A`; dBtn.disabled = true; }
+        if (mBtn) { mBtn.textContent = `Display: N/A`; mBtn.disabled = true; }
+        return;
+      }
+      const on = Boolean(appState.alwaysOnDisplay);
+      if (dBtn) {
+        dBtn.setAttribute(`aria-pressed`, String(on));
+        dBtn.textContent = on ? `Display: On` : `Display: Auto`;
+        dBtn.className = on
+          ? `min-h-[36px] px-2.5 rounded bg-primary-tint text-on-primary-tint border border-primary font-label text-body-sm font-bold`
+          : `min-h-[36px] px-2.5 rounded bg-surface-well text-text-secondary border border-outline font-label text-body-sm`;
+      }
+      if (mBtn) {
+        mBtn.setAttribute(`aria-pressed`, String(on));
+        mBtn.textContent = on ? `Display: On` : `Display: Auto`;
+        mBtn.className = on
+          ? `min-h-[40px] rounded border border-primary bg-primary-tint text-on-primary-tint font-label text-body-sm font-bold`
+          : `min-h-[40px] rounded border border-outline bg-surface-well text-text-secondary font-label text-body-sm`;
+      }
+    }
+
+    function toggleAlwaysOnDisplay() {
+      if (!(`wakeLock` in navigator)) return;
+      appState.alwaysOnDisplay = !appState.alwaysOnDisplay;
+      syncWakeLock();
+      renderWakeLockBtn();
+      persistState();
+    }
+
+    document.addEventListener(`visibilitychange`, () => {
+      if (document.visibilityState === `visible`) { syncWakeLock(); if (timerState.running) tickTimer(); }
+    });
+
+    function renderTimerUI() {
+      const clockStr = formatClock(timerState.remainingSec);
+      const disp = document.getElementById(`timer-display`);
+      const fDisp = document.getElementById(`floating-timer-time`);
+      if (disp) disp.textContent = clockStr;
+      if (fDisp) fDisp.textContent = clockStr;
+
+      const ctxEl = document.getElementById(`timer-context`);
+      const fCtxEl = document.getElementById(`floating-timer-context`);
+      const fBadge = document.getElementById(`floating-timer-badge`);
+      const isWarning = timerState.running && timerState.remainingSec > 0 && timerState.remainingSec <= 10;
+
+      let statusText = `Ready · ${timerState.contextLabel}`;
+      if (timerState.done) statusText = `Rest complete (${timerState.contextLabel})`;
+      else if (isWarning) statusText = `Last 10 s! Get ready: ${timerState.contextLabel}`;
+      else if (timerState.running) statusText = `Resting: ${timerState.contextLabel}`;
+      else if (timerState.hasStarted) statusText = `Paused: ${timerState.contextLabel}`;
+
+      if (ctxEl) ctxEl.textContent = statusText;
+      if (fCtxEl) fCtxEl.textContent = statusText;
+
+      const pct = timerState.done
+        ? 100
+        : (timerState.totalSec > 0 ? Math.min(100, Math.max(0, ((timerState.totalSec - timerState.remainingSec) / timerState.totalSec) * 100)) : 0);
+
+      const fill = document.getElementById(`timer-progress-fill`);
+      const fFill = document.getElementById(`floating-timer-progress-fill`);
+      if (fill) fill.style.width = `${pct}%`;
+      if (fFill) fFill.style.width = `${pct}%`;
+
+      const floatBar = document.getElementById(`floating-timer`);
+      const fMinus = document.getElementById(`floating-timer-minus`);
+      const fPlus = document.getElementById(`floating-timer-plus`);
+      const fToggle = document.getElementById(`floating-timer-toggle`);
+
+      if (floatBar) {
+        if (isWarning) {
+          floatBar.className = `lg:hidden fixed bottom-0 inset-x-0 z-30 bg-destructive text-white border-t border-destructive shadow-lg transition-colors`;
+          if (fDisp) fDisp.className = `font-kpi text-kpi-lg text-white tabular-nums`;
+          if (fCtxEl) fCtxEl.className = `font-body text-[11.5px] text-white/90 truncate`;
+          if (fBadge) { fBadge.className = `font-label text-micro-label uppercase text-white font-extrabold`; fBadge.textContent = `LAST 10S`; }
+          if (fFill) fFill.className = `h-full bg-white transition-all duration-150`;
+          if (fMinus) fMinus.className = `min-h-[44px] px-2.5 rounded bg-white/15 text-white border border-white/30 font-label text-body-sm font-bold tabular-nums`;
+          if (fPlus) fPlus.className = `min-h-[44px] px-2.5 rounded bg-white/15 text-white border border-white/30 font-label text-body-sm font-bold tabular-nums`;
+          if (fToggle) fToggle.className = `inline-flex items-center justify-center gap-1 min-h-[44px] px-3.5 rounded bg-white text-destructive font-label text-label-lg font-bold`;
+        } else if (timerState.done) {
+          floatBar.className = `lg:hidden fixed bottom-0 inset-x-0 z-30 bg-alert-spine text-white border-t border-alert-spine shadow-lg transition-colors`;
+          if (fDisp) fDisp.className = `font-kpi text-kpi-lg text-white tabular-nums`;
+          if (fCtxEl) fCtxEl.className = `font-body text-[11.5px] text-white/90 truncate`;
+          if (fBadge) { fBadge.className = `font-label text-micro-label uppercase text-white font-extrabold`; fBadge.textContent = `TIME UP`; }
+          if (fFill) fFill.className = `h-full bg-white transition-all duration-150`;
+          if (fMinus) fMinus.className = `min-h-[44px] px-2.5 rounded bg-white/15 text-white border border-white/30 font-label text-body-sm font-bold tabular-nums`;
+          if (fPlus) fPlus.className = `min-h-[44px] px-2.5 rounded bg-white/15 text-white border border-white/30 font-label text-body-sm font-bold tabular-nums`;
+          if (fToggle) fToggle.className = `inline-flex items-center justify-center gap-1 min-h-[44px] px-3.5 rounded bg-white text-alert-spine font-label text-label-lg font-bold`;
+        } else {
+          floatBar.className = `lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline shadow-lg transition-colors`;
+          if (fDisp) fDisp.className = `font-kpi text-kpi-lg text-text-primary tabular-nums`;
+          if (fCtxEl) fCtxEl.className = `font-body text-[11.5px] text-text-secondary truncate`;
+          if (fBadge) { fBadge.className = `font-label text-micro-label uppercase text-text-secondary`; fBadge.textContent = `REST`; }
+          if (fFill) fFill.className = `h-full bg-primary transition-all duration-150`;
+          if (fMinus) fMinus.className = `min-h-[44px] px-2.5 rounded bg-surface-well text-on-surface-well border border-outline font-label text-body-sm font-bold tabular-nums`;
+          if (fPlus) fPlus.className = `min-h-[44px] px-2.5 rounded bg-surface-well text-on-surface-well border border-outline font-label text-body-sm font-bold tabular-nums`;
+          if (fToggle) fToggle.className = `inline-flex items-center justify-center gap-1 min-h-[44px] px-3.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg`;
+        }
+      }
+
+      const dPanel = document.getElementById(`timer-panel`);
+      const dBox = document.getElementById(`timer-readout-box`);
+      if (dPanel && dBox) {
+        if (isWarning) {
+          dPanel.className = `bg-surface border-2 border-destructive rounded-md p-gutter-lg flex flex-col gap-gutter-md transition-colors`;
+          dBox.className = `bg-destructive text-white border border-destructive rounded p-gutter-md flex items-center justify-between transition-colors`;
+          if (disp) disp.className = `font-kpi text-kpi-lg text-white tabular-nums`;
+          if (fill) fill.className = `h-full bg-destructive transition-all duration-150`;
+        } else {
+          dPanel.className = `bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md transition-colors`;
+          dBox.className = `bg-surface-well border border-outline rounded p-gutter-md flex items-center justify-between transition-colors`;
+          if (disp) disp.className = `font-kpi text-kpi-lg text-text-primary tabular-nums`;
+          if (fill) fill.className = `h-full bg-primary transition-all duration-150`;
+        }
+      }
+
+      const lblText = timerState.running ? `Pause` : (timerState.done ? `Again` : `Start`);
+      const desktopLbl = timerState.running ? `Pause Rest` : (timerState.done ? `Restart` : `Start Rest`);
+      const iconName = timerState.running ? `pause` : `play_arrow`;
+      const dLbl = document.getElementById(`dTimerLabel`);
+      const dIco = document.getElementById(`dTimerIcon`);
+      const fLbl = document.getElementById(`timerBtnLabel`);
+      const fIco = document.getElementById(`timerIcon`);
+      if (dLbl) dLbl.textContent = desktopLbl;
+      if (dIco) dIco.textContent = iconName;
+      if (fLbl) fLbl.textContent = lblText;
+      if (fIco) fIco.textContent = iconName;
+    }
+
+    function finishTimer() {
+      timerState.remainingSec = 0;
+      timerState.endTime = null;
+      timerState.running = false;
+      timerState.done = true;
+      if (timerState.intervalId) { clearInterval(timerState.intervalId); timerState.intervalId = null; }
+      syncWakeLock();
+      playTimerBeep();
+      renderTimerUI();
+    }
+
+    function tickTimer() {
+      if (!timerState.running || !timerState.endTime) return;
+      const msLeft = timerState.endTime - Date.now();
+      const secLeft = Math.max(0, Math.ceil(msLeft / 1000));
+      timerState.remainingSec = secLeft;
+      if (secLeft <= 10 && secLeft > 0 && timerState.totalSec > 10 && !timerState.warned10) {
+        timerState.warned10 = true;
+        playWarningBeep();
+      }
+      if (msLeft <= 0) { finishTimer(); return; }
+      renderTimerUI();
+    }
+
+    function startRestTimer(seconds, label) {
+      unlockAudio();
+      if (timerState.intervalId) { clearInterval(timerState.intervalId); timerState.intervalId = null; }
+      const dur = Math.max(1, Math.round(seconds));
+      timerState.totalSec = dur;
+      timerState.remainingSec = dur;
+      timerState.endTime = Date.now() + dur * 1000;
+      timerState.warned10 = dur <= 10;
+      timerState.hasStarted = true;
+      timerState.running = true;
+      timerState.done = false;
+      timerState.contextLabel = label || `Rest`;
+      syncWakeLock();
+      renderTimerUI();
+      timerState.intervalId = setInterval(tickTimer, 250);
+    }
+
+    function toggleTimerPause() {
+      unlockAudio();
+      if (timerState.done) { startRestTimer(timerState.totalSec, timerState.contextLabel); return; }
+      if (timerState.running) {
+        tickTimer();
+        timerState.running = false;
+        timerState.endTime = null;
+        if (timerState.intervalId) { clearInterval(timerState.intervalId); timerState.intervalId = null; }
+        syncWakeLock();
+      } else {
+        if (timerState.remainingSec <= 0) timerState.remainingSec = timerState.totalSec;
+        timerState.hasStarted = true;
+        timerState.running = true;
+        timerState.endTime = Date.now() + timerState.remainingSec * 1000;
+        if (timerState.remainingSec > 10) timerState.warned10 = false;
+        syncWakeLock();
+        if (timerState.intervalId) clearInterval(timerState.intervalId);
+        timerState.intervalId = setInterval(tickTimer, 250);
+      }
+      renderTimerUI();
+    }
+
+    function addTimerSeconds(extra) {
+      unlockAudio();
+      if (timerState.running && timerState.endTime) {
+        const nextMs = (timerState.endTime - Date.now()) + extra * 1000;
+        if (nextMs <= 0) { finishTimer(); return; }
+        timerState.endTime = Date.now() + nextMs;
+        timerState.remainingSec = Math.ceil(nextMs / 1000);
+        timerState.totalSec = Math.max(timerState.remainingSec, timerState.totalSec + extra);
+        if (timerState.remainingSec > 10) timerState.warned10 = false;
+      } else {
+        const nextRem = Math.max(0, timerState.remainingSec + extra);
+        timerState.remainingSec = nextRem;
+        timerState.totalSec = Math.max(nextRem, timerState.totalSec + extra);
+        if (nextRem > 0) timerState.done = false;
+        if (nextRem > 10) timerState.warned10 = false;
+      }
+      renderTimerUI();
+    }
+
+    function resetTimer() {
+      if (timerState.intervalId) { clearInterval(timerState.intervalId); timerState.intervalId = null; }
+      timerState.hasStarted = false;
+      timerState.running = false;
+      timerState.done = false;
+      timerState.endTime = null;
+      timerState.warned10 = false;
+      timerState.totalSec = 90;
+      timerState.remainingSec = 90;
+      timerState.contextLabel = `Select rest or tap a set timer`;
+      syncWakeLock();
+      renderTimerUI();
+    }
+
+    function toggleTimerSound() {
+      unlockAudio();
+      timerState.soundOn = !timerState.soundOn;
+      appState.soundOn = timerState.soundOn;
+      renderSoundBtn();
+      persistState();
+    }
+
+    async function bootstrapApp() {
+      initDefaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed) mergeSavedState(parsed);
+        }
+      } catch (e) {}
+      renderAll();
+      renderTimerUI();
+      renderVolumeControl();
+      renderSoundBtn();
+      renderWakeLockBtn();
+      syncWakeLock();
+    }
+
+    document.addEventListener(`DOMContentLoaded`, bootstrapApp);
+  </script>
+</body>
+</html>
